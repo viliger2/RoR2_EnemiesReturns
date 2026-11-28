@@ -202,7 +202,7 @@ MonoBehaviour:
         _address: 
         _useDirectReference: 0
         _canLoadFromCatalog: 1
-    selectionWeight: 3
+    selectionWeight: 6
   - name: Special
     cards:
     - spawnCard:
@@ -223,4 +223,4 @@ MonoBehaviour:
         _address: 
         _useDirectReference: 0
         _canLoadFromCatalog: 1
-    selectionWeight: 1
+    selectionWeight: 2
