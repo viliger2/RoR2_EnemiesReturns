@@ -16,7 +16,7 @@ MonoBehaviour:
   skillNameToken: 
   skillDescriptionToken: 
   keywordTokens: []
-  icon: {fileID: 0}
+  icon: {fileID: 21300000, guid: 0e7550aa2c5af3842a6186180e0a7177, type: 3}
   activationStateMachineName: Body
   activationState:
     _typeName: EnemiesReturns.ModdedEntityStates.ContactLight.Providence.P3.Utility.SearchForTarget,

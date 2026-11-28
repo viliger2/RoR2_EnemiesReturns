@@ -16,7 +16,7 @@ MonoBehaviour:
   skillNameToken: ENEMIES_RETURNS_CONTACTLIGHT_PROVIDENCE_NEW_PRIMARY_NAME
   skillDescriptionToken: ENEMIES_RETURNS_CONTACTLIGHT_PROVIDENCE_NEW_PRIMARY_DESC
   keywordTokens: []
-  icon: {fileID: 0}
+  icon: {fileID: 21300000, guid: 5a32fa5492c004847a836111d2560b96, type: 3}
   activationStateMachineName: Body
   activationState:
     _typeName: EnemiesReturns.ModdedEntityStates.ContactLight.Providence.P1.NewPrimary.PrepareWithProjectiles,

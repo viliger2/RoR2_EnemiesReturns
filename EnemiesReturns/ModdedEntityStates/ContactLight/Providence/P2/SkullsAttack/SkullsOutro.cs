@@ -1,4 +1,5 @@
 ﻿using EnemiesReturns.ModdedEntityStates.ContactLight.Providence.BaseStates.BaseSkulls;
+using EnemiesReturns.ModdedEntityStates.ContactLight.Providence.P2.Special;
 using EnemiesReturns.Reflection;
 using EntityStates;
 using RoR2;
@@ -8,7 +9,6 @@ using System.Text;
 
 namespace EnemiesReturns.ModdedEntityStates.ContactLight.Providence.P2.SkullsAttack
 {
-
     [RegisterEntityState]
     public class SkullsOutro : BaseSkullOutro
     {
@@ -17,6 +17,16 @@ namespace EnemiesReturns.ModdedEntityStates.ContactLight.Providence.P2.SkullsAtt
         public override string layerName => "Gesture, Override";
 
         public override string animationStateName => "SummonSkullsExit";
+
+        public override void OnExit()
+        {
+            base.OnExit();
+            var genericSkill = (skillLocator ? skillLocator.secondary : null);
+            if (genericSkill)
+            {
+                genericSkill.UnsetSkillOverride(outer, OutroFireRings.replacementSkillDef, GenericSkill.SkillOverridePriority.Contextual);
+            }
+        }
 
         public override EntityState GetNextState()
         {

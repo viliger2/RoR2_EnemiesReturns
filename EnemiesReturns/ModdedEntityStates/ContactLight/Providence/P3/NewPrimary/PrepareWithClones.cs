@@ -45,7 +45,7 @@ namespace EnemiesReturns.ModdedEntityStates.ContactLight.Providence.P3.NewPrimar
 
         public override float damageCoefficient => Configuration.ContactLight.Providence.ProvidencePhase3.P3PrimaryCloneDamage.Value;
 
-        public override float projectileLifetime => Configuration.ContactLight.Providence.ProvidencePhase3.P3LaserLifetime.Value;
+        public override float projectileLifetime => Configuration.ContactLight.Providence.ProvidencePhase3.P3PrimaryCloneLifetime.Value;
 
         public override float searchDistance => Configuration.ContactLight.Providence.ProvidencePhase3.P3PrimaryCloneSearchDistance.Value;
 

@@ -16,7 +16,7 @@ MonoBehaviour:
   skillNameToken: ENEMIES_RETURNS_CONTACTLIGHT_PROVIDENCEP2_UTILITY_NAME
   skillDescriptionToken: ENEMIES_RETURNS_CONTACTLIGHT_PROVIDENCEP2_UTILITY_DESC
   keywordTokens: []
-  icon: {fileID: 0}
+  icon: {fileID: 21300000, guid: 0e7550aa2c5af3842a6186180e0a7177, type: 3}
   activationStateMachineName: Body
   activationState:
     _typeName: EnemiesReturns.ModdedEntityStates.ContactLight.Providence.P2.Utility.SearchForTarget,

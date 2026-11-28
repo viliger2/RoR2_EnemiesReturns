@@ -35,7 +35,7 @@ MonoBehaviour:
       outWeight: 1
     - serializedVersion: 3
       time: 0.071
-      value: 4
+      value: 5
       inSlope: -12.467019
       outSlope: -12.467019
       tangentMode: 0

@@ -276,6 +276,10 @@ namespace EnemiesReturns
                 {
                     SetupContactLight.SetupSkills(assets);
                     TempleGuardBody.SetupSkills(assets);
+
+                    ModdedEntityStates.ContactLight.Providence.P1.Special.OutroFireRings.replacementSkillDef = assets.First(skillDef => (skillDef as ScriptableObject).name == "ProvidenceSkullsP1");
+                    ModdedEntityStates.ContactLight.Providence.P2.Special.OutroFireRings.replacementSkillDef = assets.First(skillDef => (skillDef as ScriptableObject).name == "ProvidenceSkullsP2");
+
                     sdList.AddRange(assets);
                 }));
 

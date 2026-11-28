@@ -238,7 +238,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   customName: DashSwing
   skillSlot: 1
-  requiredSkill: {fileID: 11400000, guid: 41dc96c81331c1941a70465db86a0e1f, type: 2}
+  requiredSkill: {fileID: 0}
   forbiddenSkill: {fileID: 0}
   additionalForbiddenSkills: []
   requireSkillReady: 1
@@ -424,7 +424,7 @@ MonoBehaviour:
   minTargetHealthFraction: -Infinity
   maxTargetHealthFraction: Infinity
   minDistance: 0
-  maxDistance: 30
+  maxDistance: 18
   selectionRequiresTargetLoS: 1
   selectionRequiresOnGround: 0
   selectionRequiresTargetNonFlier: 0

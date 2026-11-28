@@ -13,10 +13,10 @@ MonoBehaviour:
   m_Name: ProvidenceSkullsP2
   m_EditorClassIdentifier: 
   skillName: SkullsP2
-  skillNameToken: 
-  skillDescriptionToken: 
+  skillNameToken: ENEMIES_RETURNS_CONTACTLIGHT_PROVIDENCE_SKULLS_P2_NAME
+  skillDescriptionToken: ENEMIES_RETURNS_CONTACTLIGHT_PROVIDENCE_SKULLS_P2_DESC
   keywordTokens: []
-  icon: {fileID: 0}
+  icon: {fileID: 21300000, guid: 1b59c8e590235cb4fb9ce3218674b9b9, type: 3}
   activationStateMachineName: Body
   activationState:
     _typeName: EnemiesReturns.ModdedEntityStates.ContactLight.Providence.P2.SkullsAttack.PrepareAttack,

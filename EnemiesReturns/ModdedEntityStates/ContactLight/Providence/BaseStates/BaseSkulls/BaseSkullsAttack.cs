@@ -86,7 +86,7 @@ namespace EnemiesReturns.ModdedEntityStates.ContactLight.Providence.BaseStates.B
                     }
 
                     bool isRed = canBeRed && ((projectilesSpawned / activePlayers.Count) % 2 != 0);
-                    bool directSpawn = (projectilesSpawned / activePlayers.Count) % spawnOnPlayerEachCount != 0;
+                    bool directSpawn = (projectilesSpawned / activePlayers.Count) % spawnOnPlayerEachCount == 0;
 
                     var xOffset = GetRandomOffset();
                     var zOffset = GetRandomOffset();
