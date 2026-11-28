@@ -11,11 +11,11 @@ namespace EnemiesReturns.ModdedEntityStates.ContactLight.Providence.P2.NewPrimar
     [RegisterEntityState]
     public class PrepareWithProjectiles : BasePrepareAndFireProjectiles
     {
-        public override float baseDuration => 3f;
+        public override float baseDuration => Configuration.ContactLight.Providence.ProvidencePhase2.P2PrimaryPreSwingDuration.Value;
 
-        public override float baseStartProjectileDuration => 0.5f;
+        public override float baseStartProjectileDuration => Configuration.ContactLight.Providence.ProvidencePhase2.P2PrimaryPreSwingProjectileStart.Value;
 
-        public override float baseProjectileAnimationDuration => 2.2f;
+        public override float baseProjectileAnimationDuration => Configuration.ContactLight.Providence.ProvidencePhase2.P2PrimaryPreSwingProjectileDuration.Value;
 
         public override float baseProjectileDelay => Configuration.ContactLight.Providence.ProvidencePhase2.P2OrbsDelayBetween.Value;
 

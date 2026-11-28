@@ -16,15 +16,15 @@ namespace EnemiesReturns.ModdedEntityStates.ContactLight.Providence.P3.NewPrimar
 
         public override AnimationCurveDef acdForwardVelocity => acdPrefab;
 
-        public override float baseSwingDuration => 1.5f;
+        public override float baseSwingDuration => Configuration.ContactLight.Providence.ProvidencePhase3.P3PrimarySwingOneDuration.Value;
 
-        public override float baseDamageCoef => 2.5f;
+        public override float baseDamageCoef => Configuration.ContactLight.Providence.ProvidencePhase3.P3PrimaryDamage.Value;
 
         public override string baseHitBox => "SwordHitbox";
 
-        public override float baseProcCoefficient => 1f;
+        public override float baseProcCoefficient => Configuration.ContactLight.Providence.ProvidencePhase3.P3PrimaryProcCoefficient.Value;
 
-        public override float basePushAwayForce => 6000f;
+        public override float basePushAwayForce => Configuration.ContactLight.Providence.ProvidencePhase3.P3PrimaryPushAwayForce.Value;
 
         public override float baseHitPauseDuration => 0.1f;
 

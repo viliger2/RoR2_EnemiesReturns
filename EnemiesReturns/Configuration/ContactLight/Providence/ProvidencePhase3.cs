@@ -21,6 +21,13 @@ namespace EnemiesReturns.Configuration.ContactLight.Providence
         public static ConfigEntry<float> P3PrimaryPushAwayForce;
         public static ConfigEntry<float> P3PrimaryCooldown;
 
+        public static ConfigEntry<float> P3PrimarySwingOneDuration;
+        public static ConfigEntry<float> P3PrimarySwingTwoDuration;
+
+        public static ConfigEntry<float> P3PrimaryPreSwingDuration;
+        public static ConfigEntry<float> P3PrimaryPreSwingProjectileStart;
+        public static ConfigEntry<float> P3PrimaryPreSwingProjectileDuration;
+
         public static ConfigEntry<float> P3PrimaryCloneSearchDistance;
         public static ConfigEntry<float> P3PrimaryCloneMaxSearchAngle;
         //public static ConfigEntry<float> P3PrimaryCloneSpeed;
@@ -109,6 +116,13 @@ namespace EnemiesReturns.Configuration.ContactLight.Providence
             P3PrimaryProcCoefficient = config.Bind("Phase 3 Primary", "Primary Proc Coefficient", 1f, "Proc coefficient of swings.");
             P3PrimaryPushAwayForce = config.Bind("Phase 3 Primary", "Primary Push Away Force", 1500f, "Push away force of primary swings.");
             P3PrimaryCooldown = config.Bind("Phase 3 Primary", "Primary Cooldown", 5f, "Primary skill cooldown.");
+
+            P3PrimarySwingOneDuration = config.Bind("Phase 3 Primary", "Swing One Duration", 0.75f, "Duration of the first swing of the primary.");
+            P3PrimarySwingTwoDuration = config.Bind("Phase 3 Primary", "Swing Two Duration", 1.5f, "Duration of the second swing of the primary.");
+
+            P3PrimaryPreSwingDuration = config.Bind("Phase 3 Primary Pre Swing", "Pre Swing Duration", 3f, "Pre swing state duration. Scales with attack speed.");
+            P3PrimaryPreSwingProjectileDuration = config.Bind("Phase 3 Primary Pre Swing", "Pre Swing Projectile Animation Duration", 2.2f, "Animation duration of the projectile animation. Scales with attack speed, affects when the projectiles themselves will be fired.");
+            P3PrimaryPreSwingProjectileStart = config.Bind("Phase 3 Primary Pre Swing", "Pre Swing Projectile Start Time", 0.5f, "When, from the start of the state, projectile animation starts. This affects when projectiles effects and projectiles themselves will be fired. Scales with attack speed.");
 
             P3PrimaryCloneSearchDistance = config.Bind("Phase 3 Primary Shadow Clones", "Search Distance", 100f, "How far Providence searches for target when firing shadow clone from primary.");
             P3PrimaryCloneMaxSearchAngle = config.Bind("Phase 3 Primary Shadow Clones", "Max Search Angle", 75f, "Max search angle for shadow clone projectile before firing.");

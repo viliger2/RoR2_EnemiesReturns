@@ -21,6 +21,12 @@ namespace EnemiesReturns.Configuration.ContactLight.Providence
         public static ConfigEntry<float> P1PrimaryPushAwayForce;
         //public static ConfigEntry<float> P1PrimaryEarlyExit;
         public static ConfigEntry<float> P1PrimaryCooldown;
+        public static ConfigEntry<float> P1PrimaryPreSwingDuration;
+        public static ConfigEntry<float> P1PrimaryPreSwingProjectileStart;
+        public static ConfigEntry<float> P1PrimaryPreSwingProjectileDuration;
+
+        public static ConfigEntry<float> P1PrimarySwingOneDuration;
+        public static ConfigEntry<float> P1PrimarySwingTwoDuration;
 
         public static ConfigEntry<float> P1OrbsDamage;
         //public static ConfigEntry<float> P1OrbsDuration;
@@ -94,6 +100,13 @@ namespace EnemiesReturns.Configuration.ContactLight.Providence
             P1PrimaryPushAwayForce = config.Bind("Phase 1 Primary", "Primary Push Away Force", 1500f, "Push away force of primary swings.");
             //P1PrimaryEarlyExit = config.Bind("Phase 1 Primary", "Early Exit Duration", 0.8f, "Early exit from swings into firing orbs if no target was hit with the swing. Value is coefficient of the main duration.");
             P1PrimaryCooldown = config.Bind("Phase 1 Primary", "Primary Cooldown", 3.5f, "Primary skill cooldown.");
+
+            P1PrimarySwingOneDuration = config.Bind("Phase 1 Primary", "Swing One Duration", 0.75f, "Duration of the first swing of the primary.");
+            P1PrimarySwingTwoDuration = config.Bind("Phase 1 Primary", "Swing Two Duration", 1.5f, "Duration of the second swing of the primary.");
+
+            P1PrimaryPreSwingDuration = config.Bind("Phase 1 Primary Pre Swing", "Pre Swing Duration", 3f, "Pre swing state duration. Scales with attack speed.");
+            P1PrimaryPreSwingProjectileDuration = config.Bind("Phase 1 Primary Pre Swing", "Pre Swing Projectile Animation Duration", 2.2f, "Animation duration of the projectile animation. Scales with attack speed, affects when the projectiles themselves will be fired.");
+            P1PrimaryPreSwingProjectileStart = config.Bind("Phase 1 Primary Pre Swing", "Pre Swing Projectile Start Time", 0.5f, "When, from the start of the state, projectile animation starts. This affects when projectiles effects and projectiles themselves will be fired. Scales with attack speed.");
 
             P1OrbsDamage = config.Bind("Phase 1 Primary Orbs", "Orbs Damage", 2f, "Damage of orbs that are fired after primary swings.");
             //P1OrbsDuration = config.Bind("Phase 1 Primary Orbs", "Orbs Duration", 2.2f, "Duration of orbs firing state. State will stop even if not all projectiles are fired so adjust accordingly.");

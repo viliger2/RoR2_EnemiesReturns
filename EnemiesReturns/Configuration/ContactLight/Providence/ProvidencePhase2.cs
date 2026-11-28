@@ -22,6 +22,13 @@ namespace EnemiesReturns.Configuration.ContactLight.Providence
         public static ConfigEntry<float> P2PrimaryEarlyExit;
         public static ConfigEntry<float> P2PrimaryCooldown;
 
+        public static ConfigEntry<float> P2PrimaryPreSwingDuration;
+        public static ConfigEntry<float> P2PrimaryPreSwingProjectileStart;
+        public static ConfigEntry<float> P2PrimaryPreSwingProjectileDuration;
+
+        public static ConfigEntry<float> P2PrimarySwingOneDuration;
+        public static ConfigEntry<float> P2PrimarySwingTwoDuration;
+
         public static ConfigEntry<float> P2PrimaryCloneSearchDistance;
         public static ConfigEntry<float> P2PrimaryCloneMaxSearchAngle;
         public static ConfigEntry<float> P2PrimaryCloneSpeed;
@@ -43,7 +50,6 @@ namespace EnemiesReturns.Configuration.ContactLight.Providence
         public static ConfigEntry<float> P2SecondaryCloneMinHealthThreshold;
         public static ConfigEntry<float> P2SecondaryCloneMaxHealthThreshold;
         public static ConfigEntry<float> P2SecondaryCloneSpeed;
-
 
         public static ConfigEntry<float> P2UtilityPredictionTimer;
         public static ConfigEntry<float> P2UtilityDuration;
@@ -105,11 +111,18 @@ namespace EnemiesReturns.Configuration.ContactLight.Providence
             //P2PrimaryEarlyExit = config.Bind("Phase 2 Primary", "Early Exit Duration", 0.83333f, "Early exit from swings into firing orbs if no target was hit with the swing. Value is coefficient of the main duration.");
             P2PrimaryCooldown = config.Bind("Phase 2 Primary", "Primary Cooldown", 5f, "Primary skill cooldown.");
 
+            P2PrimarySwingOneDuration = config.Bind("Phase 2 Primary", "Swing One Duration", 0.75f, "Duration of the first swing of the primary.");
+            P2PrimarySwingTwoDuration = config.Bind("Phase 2 Primary", "Swing Two Duration", 1.5f, "Duration of the second swing of the primary.");
+
             //P2PrimaryCloneSearchDistance = config.Bind("Phase 2 Primary Shadow Clones", "Search Distance", 250f, "How far Providence searches for target when firing shadow clone from primary.");
             //P2PrimaryCloneMaxSearchAngle = config.Bind("Phase 2 Primary Shadow Clones", "Max Search Angle", 75f, "Max search angle for shadow clone projectile before firing.");
             //P2PrimaryCloneSpeed = config.Bind("Phase 2 Primary Shadow Clones", "Primary Clone Projectile Speed", 50f, "Primary shadow clone projectile speed.");
             //P2PrimaryCloneDamage = config.Bind("Phase 2 Primary Shadow Clones", "Primary Clone Projectile Damage", 2.5f, "Primary shadow clone projectile damage.");
             //P2PrimaryCloneHealthThreshold = config.Bind("Phase 2 Primary Shadow Clones", "Primary Clone Firing Health Threshold", 1f, "From what HP threshold Providence starts firing shadow clones from primary.");
+
+            P2PrimaryPreSwingDuration = config.Bind("Phase 2 Primary Pre Swing", "Pre Swing Duration", 3f, "Pre swing state duration. Scales with attack speed.");
+            P2PrimaryPreSwingProjectileDuration = config.Bind("Phase 2 Primary Pre Swing", "Pre Swing Projectile Animation Duration", 2.2f, "Animation duration of the projectile animation. Scales with attack speed, affects when the projectiles themselves will be fired.");
+            P2PrimaryPreSwingProjectileStart = config.Bind("Phase 2 Primary Pre Swing", "Pre Swing Projectile Start Time", 0.5f, "When, from the start of the state, projectile animation starts. This affects when projectiles effects and projectiles themselves will be fired. Scales with attack speed.");
 
             P2OrbsDamage = config.Bind("Phase 2 Primary Orbs", "Orbs Damage", 2f, "Damage of orbs that are fired after primary swings.");
             //P2OrbsDuration = config.Bind("Phase 2 Primary Orbs", "Orbs Duration", 2.2f, "Duration of orbs firing state. State will stop even if not all projectiles are fired so adjust accordingly.");

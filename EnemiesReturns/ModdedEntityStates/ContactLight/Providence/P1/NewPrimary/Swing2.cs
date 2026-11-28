@@ -16,7 +16,7 @@ namespace EnemiesReturns.ModdedEntityStates.ContactLight.Providence.P1.NewPrimar
 
         public override AnimationCurveDef acdForwardVelocity => acdPrefab;
 
-        public override float baseSwingDuration => 1.5f;
+        public override float baseSwingDuration => Configuration.ContactLight.Providence.ProvidencePhase1.P1PrimarySwingTwoDuration.Value;
 
         public override float baseDamageCoef => Configuration.ContactLight.Providence.ProvidencePhase1.P1PrimaryDamage.Value;
 
