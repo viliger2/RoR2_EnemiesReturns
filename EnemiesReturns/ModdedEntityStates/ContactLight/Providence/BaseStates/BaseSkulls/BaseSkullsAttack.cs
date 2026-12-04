@@ -38,6 +38,8 @@ namespace EnemiesReturns.ModdedEntityStates.ContactLight.Providence.BaseStates.B
 
         public abstract int spawnOnPlayerEachCount { get; }
 
+        public abstract float minimalProjectileLifetime { get; }
+
         private int totalProjectiles;
 
         private List<CharacterBody> activePlayers;
@@ -78,6 +80,8 @@ namespace EnemiesReturns.ModdedEntityStates.ContactLight.Providence.BaseStates.B
                 PlayCrossfade(layerName, animationState, playbackRateParamName, baseFireFrequency, 0.1f);
                 if (isAuthority)
                 {
+                    var projectileSpeed = this.projectileSpeed;
+
                     var targetBody = activePlayers[projectilesSpawned % activePlayers.Count];
                     if (!targetBody || !targetBody.healthComponent || !targetBody.healthComponent.alive)
                     {
@@ -116,9 +120,16 @@ namespace EnemiesReturns.ModdedEntityStates.ContactLight.Providence.BaseStates.B
                         position = targetBody.footPosition;
                     }
 
+                    var projectileLifetime = distance / projectileSpeed;
+                    if(projectileLifetime < minimalProjectileLifetime)
+                    {
+                        projectileLifetime = minimalProjectileLifetime;
+                        projectileSpeed = distance / projectileLifetime;
+                    }
+                    
                     var effectData = new EffectData()
                     {
-                        genericFloat = distance / projectileSpeed, // use EffectRetimer component on effect to rescale effect duration
+                        genericFloat = projectileLifetime, // use EffectRetimer component on effect to rescale effect duration
                         origin = position,
                         rotation = Quaternion.identity,
                     };
@@ -129,7 +140,7 @@ namespace EnemiesReturns.ModdedEntityStates.ContactLight.Providence.BaseStates.B
                     {
                         crit = RollCrit(),
                         damage = damageStat * damageCoefficient,
-                        fuseOverride = distance / projectileSpeed,
+                        fuseOverride = projectileLifetime,
                         maxDistance = distance,
                         owner = gameObject,
                         position = originPoint.position,

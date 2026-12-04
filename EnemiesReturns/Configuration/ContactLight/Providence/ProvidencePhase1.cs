@@ -82,6 +82,7 @@ namespace EnemiesReturns.Configuration.ContactLight.Providence
         public static ConfigEntry<bool> P1SkullsCanBeRed;
         public static ConfigEntry<float> P1SkullsCooldown;
         public static ConfigEntry<int> P1SkullDirectTargetEachOrb;
+        public static ConfigEntry<float> P1SkullsMinimalLifetime;
 
         public void PopulateConfig(ConfigFile config)
         {
@@ -99,20 +100,20 @@ namespace EnemiesReturns.Configuration.ContactLight.Providence
             P1PrimaryProcCoefficient = config.Bind("Phase 1 Primary", "Primary Proc Coefficient", 1f, "Proc coefficient of swings.");
             P1PrimaryPushAwayForce = config.Bind("Phase 1 Primary", "Primary Push Away Force", 1500f, "Push away force of primary swings.");
             //P1PrimaryEarlyExit = config.Bind("Phase 1 Primary", "Early Exit Duration", 0.8f, "Early exit from swings into firing orbs if no target was hit with the swing. Value is coefficient of the main duration.");
-            P1PrimaryCooldown = config.Bind("Phase 1 Primary", "Primary Cooldown", 3.5f, "Primary skill cooldown.");
+            P1PrimaryCooldown = config.Bind("Phase 1 Primary", "Primary Cooldown", 6f, "Primary skill cooldown.");
 
             P1PrimarySwingOneDuration = config.Bind("Phase 1 Primary", "Swing One Duration", 0.75f, "Duration of the first swing of the primary.");
             P1PrimarySwingTwoDuration = config.Bind("Phase 1 Primary", "Swing Two Duration", 1.5f, "Duration of the second swing of the primary.");
 
-            P1PrimaryPreSwingDuration = config.Bind("Phase 1 Primary Pre Swing", "Pre Swing Duration", 3f, "Pre swing state duration. Scales with attack speed.");
-            P1PrimaryPreSwingProjectileDuration = config.Bind("Phase 1 Primary Pre Swing", "Pre Swing Projectile Animation Duration", 2.2f, "Animation duration of the projectile animation. Scales with attack speed, affects when the projectiles themselves will be fired.");
-            P1PrimaryPreSwingProjectileStart = config.Bind("Phase 1 Primary Pre Swing", "Pre Swing Projectile Start Time", 0.5f, "When, from the start of the state, projectile animation starts. This affects when projectiles effects and projectiles themselves will be fired. Scales with attack speed.");
+            P1PrimaryPreSwingDuration = config.Bind("Phase 1 Primary Pre Swing", "Pre Swing Duration", 1.2f, "Pre swing state duration. Scales with attack speed.");
+            P1PrimaryPreSwingProjectileDuration = config.Bind("Phase 1 Primary Pre Swing", "Pre Swing Projectile Animation Duration", 0.75f, "Animation duration of the projectile animation. Scales with attack speed, affects when the projectiles themselves will be fired.");
+            P1PrimaryPreSwingProjectileStart = config.Bind("Phase 1 Primary Pre Swing", "Pre Swing Projectile Start Time", 0.25f, "When, from the start of the state, projectile animation starts. This affects when projectiles effects and projectiles themselves will be fired. Scales with attack speed.");
 
             P1OrbsDamage = config.Bind("Phase 1 Primary Orbs", "Orbs Damage", 2f, "Damage of orbs that are fired after primary swings.");
             //P1OrbsDuration = config.Bind("Phase 1 Primary Orbs", "Orbs Duration", 2.2f, "Duration of orbs firing state. State will stop even if not all projectiles are fired so adjust accordingly.");
             //P1OrbsProjectileSpawnTime = config.Bind("Phase 1 Primary Orbs", "Orbs Initial Delay", 1f, "Duration of when orbs are fired after state is entered.");
             P1OrbsProjectileCount = config.Bind("Phase 1 Primary Orbs", "Orbs Count", 3, "Number of orbs fired. If above 3 then spawn position will be rotated from the start.");
-            P1OrbsDelayBetween = config.Bind("Phase 1 Primary Orbs", "Orbs Delay Between Spawn", 0.25f, "Delay between projectiles being fired.");
+            P1OrbsDelayBetween = config.Bind("Phase 1 Primary Orbs", "Orbs Delay Between Spawn", 0.2f, "Delay between projectiles being fired.");
 
             PrimaryOrbsExplosionRadius = config.Bind("All Phases Primary Orbs", "Orbs Blast Explosion Radius", 6f, "Orb explosion radius.");
             PrimaryOrbsLifetime = config.Bind("All Phases Primary Orbs", "Orbs Lifetime", 12f, "Orb lifetime");
@@ -162,6 +163,7 @@ namespace EnemiesReturns.Configuration.ContactLight.Providence
             P1SkullsCanBeRed = config.Bind("Phase 1 Skulls", "Skulls Can Be Red", false, "Projectile can be red, red projectiles deal non-lethal 99999 damage.");
             P1SkullsCooldown = config.Bind("Phase 1 Skulls", "Skulls Cooldown", 45f, "Skulls skill cooldown. Skulls are used on health thresholds, so cooldown is only a part of when it is used.");
             P1SkullDirectTargetEachOrb = config.Bind("Phase 1 Skulls", "Skulls Direct Target Each Orb", 3, "Every X skulls it will be spawned directly on the target instead around it.");
+            P1SkullsMinimalLifetime = config.Bind("Phase 1 Skulls", "Skull Projectile Minimal Lifetime", 0.5f, "Minimal lifetime of the clone projectile. So if spawns very close to Providence it will move slower than projectile speed.");
         }
     }
 }

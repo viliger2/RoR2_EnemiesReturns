@@ -1,4 +1,5 @@
-﻿using EnemiesReturns.Reflection;
+﻿using EnemiesReturns.ModdedEntityStates.ContactLight.Providence.P1.Utility;
+using EnemiesReturns.Reflection;
 using EntityStates;
 using RoR2.Skills;
 using System;
@@ -13,6 +14,8 @@ namespace EnemiesReturns.ModdedEntityStates.ContactLight.Providence.P1.Special
         public static float baseDuration = 1f;
 
         public static SkillDef replacementSkillDef;
+
+        public static bool goIntoLeap = true;
 
         private float duration;
 
@@ -34,7 +37,14 @@ namespace EnemiesReturns.ModdedEntityStates.ContactLight.Providence.P1.Special
             base.FixedUpdate();
             if(isAuthority && fixedAge > duration)
             {
-                outer.SetNextStateToMain();
+                if (goIntoLeap)
+                {
+                    outer.SetNextState(new SearchForTarget());
+                }
+                else 
+                { 
+                    outer.SetNextStateToMain();
+                }
             }
         }
 

@@ -194,6 +194,9 @@ namespace EnemiesReturns
 
                     ModdedEntityStates.ContactLight.Providence.BaseStates.BaseNewPrimary.BasePrepareAndFireSpawnClones.effectPrefab = assets.First(prefab => prefab.name == "ProviSkullNormalIndicator");
                     ModdedEntityStates.ContactLight.Providence.BaseStates.BaseNewPrimary.BasePrepareAndFireSpawnClones.projectilePrefab = assets.First(prefab => prefab.name == "ProviShadowPrimary");
+
+                    ModdedEntityStates.ContactLight.Providence.P3.NewPrimary.FireClones.effectPrefab = assets.First(prefab => prefab.name == "ProviSkullNormalIndicator");
+                    ModdedEntityStates.ContactLight.Providence.P3.NewPrimary.FireClones.projectilePrefab = assets.First(prefab => prefab.name == "ProviShadowPrimary");
                 }));
 
                 yield return LoadAllAssetsAsync(assetBundleStagesAssets, args.progressReceiver, (Action<ItemDef[]>)((assets) =>

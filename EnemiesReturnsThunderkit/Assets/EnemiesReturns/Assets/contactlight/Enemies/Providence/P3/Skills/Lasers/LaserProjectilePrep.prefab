@@ -1800,7 +1800,7 @@ MonoBehaviour:
     m_SubObjectType: 
   ghostTransformAnchor: {fileID: 0}
   startSound: ER_Providence_Laser_Start_Play
-  cannotBeDeleted: 0
+  cannotBeDeleted: 1
   doNotPerformImpactOnCollision: 0
   authorityHandlesCollisionEvents: 0
   flightSoundLoop: {fileID: 0}

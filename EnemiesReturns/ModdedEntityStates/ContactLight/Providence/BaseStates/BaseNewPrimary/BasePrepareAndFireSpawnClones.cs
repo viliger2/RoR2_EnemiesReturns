@@ -19,7 +19,23 @@ namespace EnemiesReturns.ModdedEntityStates.ContactLight.Providence.BaseStates.B
         {
             public Vector3 center { get; set; }
 
-            public Vector3 rotation { get; set; } = Vector3.forward;
+            public Vector3 direction { get; set; } = Vector3.forward;
+
+
+            protected Quaternion GetPlaneRotation()
+            {
+                var directionNormalized = direction.normalized;
+
+                var normal = Vector3.up - Vector3.Dot(Vector3.up, directionNormalized) * directionNormalized;
+                normal.Normalize();
+
+                return Util.QuaternionSafeLookRotation(directionNormalized, normal);
+            }
+
+            protected Vector3 AllignWithDirection(Vector3 position, Quaternion plane)
+            {
+                return center + plane * position;
+            }
 
             public virtual Vector3[] Generate()
             {
@@ -40,11 +56,13 @@ namespace EnemiesReturns.ModdedEntityStates.ContactLight.Providence.BaseStates.B
                 Vector3[] points = new Vector3[count];
                 float angleStep = 360f / count;
 
+                var direction = GetPlaneRotation();
+
                 for (int i = 0; i < count; i++)
                 {
                     float angle = (i * angleStep) * Mathf.Deg2Rad;
                     Vector3 offset = new Vector3(Mathf.Cos(angle) * radius, 0f, Mathf.Sin(angle) * radius);
-                    points[i] = center + offset;
+                    points[i] = AllignWithDirection(offset, direction);
                 }
 
                 return points;
@@ -72,14 +90,16 @@ namespace EnemiesReturns.ModdedEntityStates.ContactLight.Providence.BaseStates.B
                 var axisA = rot * Vector3.right;
                 var axisB = rot * Vector3.forward;
 
+                var direction = GetPlaneRotation();
+
                 for (int i = 1; i <= pointsPerArm; i++)
                 {
                     float d = distance * i;
 
-                    points[index++] = center + axisA * d; // right
-                    points[index++] = center - axisA * d; // left
-                    points[index++] = center + axisB * d; // forward / up
-                    points[index++] = center - axisB * d; // back  / down
+                    points[index++] = AllignWithDirection(axisA * d, direction); // right
+                    points[index++] = AllignWithDirection(-axisA * d, direction); // left
+                    points[index++] = AllignWithDirection(axisB * d, direction); // forward / up
+                    points[index++] = AllignWithDirection(-axisB * d, direction); // back  / down
                 }
 
                 return points;
@@ -103,13 +123,10 @@ namespace EnemiesReturns.ModdedEntityStates.ContactLight.Providence.BaseStates.B
 
                 float rowCenterOffset = (rowCount - 1) * 0.5f;
 
-                float rotation = Vector3.Angle(this.rotation, Vector3.forward);
-
-                Quaternion rot = Quaternion.AngleAxis(rotation, Vector3.up);
-                var axisA = rot * Vector3.right;
-                var axisB = rot * Vector3.forward;
-
                 int index = 0;
+
+                var direction = GetPlaneRotation();
+
                 for (int r = 0; r < rowCount; r++)
                 {
                     int pointsInRow = r + 1;
@@ -119,7 +136,7 @@ namespace EnemiesReturns.ModdedEntityStates.ContactLight.Providence.BaseStates.B
                     for (int i = 0; i < pointsInRow; i++)
                     {
                         float u = (i - halfSpan) * distanceBetweenPoints;
-                        points[index++] = center + axisA * u + axisB * v;
+                        points[index++] = AllignWithDirection(new Vector3(u, 0f, v), direction);
                     }
                 }
 
@@ -147,7 +164,6 @@ namespace EnemiesReturns.ModdedEntityStates.ContactLight.Providence.BaseStates.B
 
         public abstract float searchAngle { get; }
 
-
         public static float baseAdditionalEffectDuration = 1.25f; // how long it takes in default animation to go from start of animation to firing projectiles
 
         private float duration;
@@ -162,11 +178,17 @@ namespace EnemiesReturns.ModdedEntityStates.ContactLight.Providence.BaseStates.B
 
         private Animator animator;
 
-        private Vector3[] spawnPoints;
+        private Vector3[] spawnPoints = Array.Empty<Vector3>();
 
         private Transform originPoint;
 
         private float additionalEffectDuration;
+
+        private Transform target;
+
+        private Vector3 prevPosition;
+
+        private Vector3 currentPosition;
 
         public override void OnEnter()
         {
@@ -181,10 +203,8 @@ namespace EnemiesReturns.ModdedEntityStates.ContactLight.Providence.BaseStates.B
 
             if (isAuthority)
             {
-                var pattern = patterns[UnityEngine.Random.Range(0, patterns.Length)];
-                pattern.center = FindTarget();
-                pattern.rotation = GetAimRay().direction;
-                spawnPoints = pattern.Generate();
+                target = FindTarget();
+                currentPosition = target.position;
             }
 
             originPoint = FindModelChild("ClonesSpawnOrigin");
@@ -199,13 +219,21 @@ namespace EnemiesReturns.ModdedEntityStates.ContactLight.Providence.BaseStates.B
         public override void FixedUpdate()
         {
             base.FixedUpdate();
-            if(fixedAge > startProjectileDuration)
+
+            if (!startedSecondaryAnimation && target)
+            {
+                prevPosition = currentPosition;
+                currentPosition = transform.position;
+            }
+
+            if (fixedAge > startProjectileDuration)
             {
                 if (!startedSecondaryAnimation)
                 {
                     PlayAnimation("Projectile, Override", "FireProjectile", "FireProjectiles.playbackRate", projectileAnimationDuration);
                     if (isAuthority)
                     {
+                        SetupPattern();
                         SpawnEffects();
                     }
                     startedSecondaryAnimation = true;
@@ -282,12 +310,32 @@ namespace EnemiesReturns.ModdedEntityStates.ContactLight.Providence.BaseStates.B
             }
         }
 
+        private void SetupPattern()
+        {
+            if (!target)
+            {
+                return;
+            }
+
+            var center = target.position;
+            if (target.gameObject.TryGetComponent<CharacterBody>(out var body))
+            {
+                center = body.corePosition;
+            }
+
+            var pattern = patterns[UnityEngine.Random.Range(0, patterns.Length)];
+
+            pattern.center = center;
+            pattern.direction = (currentPosition - prevPosition).normalized;
+            spawnPoints = pattern.Generate();
+        }
+
         public override InterruptPriority GetMinimumInterruptPriority()
         {
             return InterruptPriority.PrioritySkill;
         }
 
-        private Vector3 FindTarget()
+        private Transform FindTarget()
         {
             BullseyeSearch search = new BullseyeSearch();
             search.teamMaskFilter = TeamMask.allButNeutral;
@@ -307,7 +355,7 @@ namespace EnemiesReturns.ModdedEntityStates.ContactLight.Providence.BaseStates.B
             var hurtBox = search.GetResults().FirstOrDefault();
             if (hurtBox)
             {
-                return hurtBox.healthComponent.body.corePosition;
+                return hurtBox.healthComponent.transform;
             }
             else
             {
@@ -318,11 +366,11 @@ namespace EnemiesReturns.ModdedEntityStates.ContactLight.Providence.BaseStates.B
                         continue;
                     }
 
-                    return ai.currentEnemy.characterBody.corePosition;
+                    return ai.currentEnemy.characterBody.transform;
                 }
             }
 
-            return aimRay.origin + aimRay.direction * 30f;
+            return base.transform;
         }
 
     }

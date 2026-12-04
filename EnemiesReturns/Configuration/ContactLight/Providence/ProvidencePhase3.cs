@@ -25,8 +25,8 @@ namespace EnemiesReturns.Configuration.ContactLight.Providence
         public static ConfigEntry<float> P3PrimarySwingTwoDuration;
 
         public static ConfigEntry<float> P3PrimaryPreSwingDuration;
-        public static ConfigEntry<float> P3PrimaryPreSwingProjectileStart;
-        public static ConfigEntry<float> P3PrimaryPreSwingProjectileDuration;
+        //public static ConfigEntry<float> P3PrimaryPreSwingProjectileStart;
+        //public static ConfigEntry<float> P3PrimaryPreSwingProjectileDuration;
 
         public static ConfigEntry<float> P3PrimaryCloneSearchDistance;
         public static ConfigEntry<float> P3PrimaryCloneMaxSearchAngle;
@@ -93,6 +93,7 @@ namespace EnemiesReturns.Configuration.ContactLight.Providence
         public static ConfigEntry<bool> P3SkullsCanBeRed;
         public static ConfigEntry<float> P3SkullsCooldown;
         public static ConfigEntry<int> P3SkullDirectTargetEachOrb;
+        public static ConfigEntry<float> P3SkullsMinimalLifetime;
 
         public static ConfigEntry<float> P3LaserDamage;
         public static ConfigEntry<float> P3LaserRotationSpeed;
@@ -115,14 +116,14 @@ namespace EnemiesReturns.Configuration.ContactLight.Providence
             //P3PrimaryDuration = config.Bind("Phase 3 Primary", "Primary Duration", 1.7f, "Duration of the state, in seconds.");
             P3PrimaryProcCoefficient = config.Bind("Phase 3 Primary", "Primary Proc Coefficient", 1f, "Proc coefficient of swings.");
             P3PrimaryPushAwayForce = config.Bind("Phase 3 Primary", "Primary Push Away Force", 1500f, "Push away force of primary swings.");
-            P3PrimaryCooldown = config.Bind("Phase 3 Primary", "Primary Cooldown", 5f, "Primary skill cooldown.");
+            P3PrimaryCooldown = config.Bind("Phase 3 Primary", "Primary Cooldown", 6f, "Primary skill cooldown.");
 
             P3PrimarySwingOneDuration = config.Bind("Phase 3 Primary", "Swing One Duration", 0.75f, "Duration of the first swing of the primary.");
-            P3PrimarySwingTwoDuration = config.Bind("Phase 3 Primary", "Swing Two Duration", 1.5f, "Duration of the second swing of the primary.");
+            P3PrimarySwingTwoDuration = config.Bind("Phase 3 Primary", "Swing Two Duration", 0.83f, "Duration of the second swing of the primary.");
 
-            P3PrimaryPreSwingDuration = config.Bind("Phase 3 Primary Pre Swing", "Pre Swing Duration", 3f, "Pre swing state duration. Scales with attack speed.");
-            P3PrimaryPreSwingProjectileDuration = config.Bind("Phase 3 Primary Pre Swing", "Pre Swing Projectile Animation Duration", 2.2f, "Animation duration of the projectile animation. Scales with attack speed, affects when the projectiles themselves will be fired.");
-            P3PrimaryPreSwingProjectileStart = config.Bind("Phase 3 Primary Pre Swing", "Pre Swing Projectile Start Time", 0.5f, "When, from the start of the state, projectile animation starts. This affects when projectiles effects and projectiles themselves will be fired. Scales with attack speed.");
+            P3PrimaryPreSwingDuration = config.Bind("Phase 3 Primary Pre Swing", "Pre Swing Duration", 1f, "Pre swing state duration. Scales with attack speed.");
+            //P3PrimaryPreSwingProjectileDuration = config.Bind("Phase 3 Primary Pre Swing", "Pre Swing Projectile Animation Duration", 2.2f, "Animation duration of the projectile animation. Scales with attack speed, affects when the projectiles themselves will be fired.");
+            //P3PrimaryPreSwingProjectileStart = config.Bind("Phase 3 Primary Pre Swing", "Pre Swing Projectile Start Time", 0.5f, "When, from the start of the state, projectile animation starts. This affects when projectiles effects and projectiles themselves will be fired. Scales with attack speed.");
 
             P3PrimaryCloneSearchDistance = config.Bind("Phase 3 Primary Shadow Clones", "Search Distance", 100f, "How far Providence searches for target when firing shadow clone from primary.");
             P3PrimaryCloneMaxSearchAngle = config.Bind("Phase 3 Primary Shadow Clones", "Max Search Angle", 75f, "Max search angle for shadow clone projectile before firing.");
@@ -148,7 +149,7 @@ namespace EnemiesReturns.Configuration.ContactLight.Providence
             P3UtilityDamage = config.Bind("Phase 3 Utility", "Utility Landing Damage", 6f, "Damage of utility's landing.");
             P3UtilityRadius = config.Bind("Phase 3 Utility", "Utility Landing Radius", 8f, "Radius of utility's landing damage. It uses BulletAttack and is infinitely tall.");
             P3UtilityOrbProjectileDamage = config.Bind("Phase 3 Utility", "Utility Orb Damage", 4f, "Damage of utility's orb explosion.");
-            P3UtilityOrbCount = config.Bind("Phase 3 Utility", "Utility Orb Count", 4, "Number of orbs.");
+            P3UtilityOrbCount = config.Bind("Phase 3 Utility", "Utility Orb Count", 8, "Number of orbs.");
             P3UtilityOrbJumps = config.Bind<byte>("Phase 3 Utility", "Utility Orb Jumps", 2, "How many times orbs jump when hitting the ground.");
             P3UtilityOrbSpeed = config.Bind("Phase 3 Utility", "Utility Orb Speed", 20f, "Utility's orb speed.");
             P3UtilityOrbInitialAngle = config.Bind("Phase 3 Utility", "Utility Orb Initial Angle", 45f, "Angle of the initial projectile fired from Providence. Doesn't affect the angle of the projectiles fired after bounce.");
@@ -182,6 +183,7 @@ namespace EnemiesReturns.Configuration.ContactLight.Providence
             P3SkullsCanBeRed = config.Bind("Phase 3 Skulls", "Skulls Can Be Red", true, "Projectile can be red, red projectiles deal non-lethal 99999 damage.");
             P3SkullsCooldown = config.Bind("Phase 3 Skulls", "Skulls Cooldown", 20f, "Skulls skill cooldown. Skulls are used on health thresholds, so cooldown is only a part of when it is used.");
             P3SkullDirectTargetEachOrb = config.Bind("Phase 3 Skulls", "Skulls Direct Target Each Orb", 3, "Every X skulls it will be spawned directly on the target instead around it.");
+            P3SkullsMinimalLifetime = config.Bind("Phase 3 Skulls", "Skull Projectile Minimal Lifetime", 0.5f, "Minimal lifetime of the clone projectile. So if spawns very close to Providence it will move slower than projectile speed.");
 
             P3LaserDamage = config.Bind("Phase 3 Laser", "Rotating Laser Damage", 0.45f, "Damage of each tick of rotating laser's overlap attack.");
             P3LaserCooldown = config.Bind("Phase 3 Laser", "Rotating Laser Cooldown", 70f, "Cooldown of rotating laser skill.");

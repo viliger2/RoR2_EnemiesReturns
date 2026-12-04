@@ -31,6 +31,8 @@ namespace EnemiesReturns.ModdedEntityStates.ContactLight.Providence.P2.SkullsAtt
 
         public override int spawnOnPlayerEachCount => ProvidencePhase2.P2SkullDirectTargetEachOrb.Value;
 
+        public override float minimalProjectileLifetime => ProvidencePhase2.P2SkullsMinimalLifetime.Value;
+
         public override EntityState GetNextState()
         {
             return new SkullsOutro();

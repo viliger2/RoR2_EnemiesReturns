@@ -39,9 +39,9 @@ namespace EnemiesReturns.ModdedEntityStates.ContactLight.Providence.P3.NewPrimar
 
         public override float baseDuration => Configuration.ContactLight.Providence.ProvidencePhase3.P3PrimaryPreSwingDuration.Value;
 
-        public override float baseStartProjectileDuration => Configuration.ContactLight.Providence.ProvidencePhase3.P3PrimaryPreSwingProjectileStart.Value;
+        public override float baseStartProjectileDuration => 1f;
 
-        public override float baseProjectileAnimationDuration => Configuration.ContactLight.Providence.ProvidencePhase3.P3PrimaryPreSwingProjectileDuration.Value;
+        public override float baseProjectileAnimationDuration => 1f;
 
         public override float damageCoefficient => Configuration.ContactLight.Providence.ProvidencePhase3.P3PrimaryCloneDamage.Value;
 

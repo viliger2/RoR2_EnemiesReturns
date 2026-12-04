@@ -16,7 +16,7 @@ namespace EnemiesReturns.ModdedEntityStates.ContactLight.Providence.P3.NewPrimar
 
         public override AnimationCurveDef acdForwardVelocity => acdPrefab;
 
-        public override float baseSwingDuration => Configuration.ContactLight.Providence.ProvidencePhase3.P3PrimarySwingOneDuration.Value;
+        public override float baseSwingDuration => Configuration.ContactLight.Providence.ProvidencePhase3.P3PrimarySwingTwoDuration.Value;
 
         public override float baseDamageCoef => Configuration.ContactLight.Providence.ProvidencePhase3.P3PrimaryDamage.Value;
 
@@ -36,13 +36,12 @@ namespace EnemiesReturns.ModdedEntityStates.ContactLight.Providence.P3.NewPrimar
 
         public override void PlayAnimation()
         {
-            PlayCrossfade("Gesture, Override", "Swing2", "combo.playbackRate", duration, 0.1f);
+            PlayCrossfade("Gesture, Override", "Swing2OnlySwing", "combo.playbackRate", duration, 0.1f);
         }
 
-        public override void OnExit()
+        public override void AuthorityOnFinish()
         {
-            base.OnExit();
-            PlayAnimation("Gesture, Override", "BufferEmpty");
+            outer.SetNextState(new FireClones());
         }
     }
 }
