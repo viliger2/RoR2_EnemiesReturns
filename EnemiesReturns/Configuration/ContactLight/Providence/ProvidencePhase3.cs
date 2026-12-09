@@ -103,12 +103,12 @@ namespace EnemiesReturns.Configuration.ContactLight.Providence
 
         public void PopulateConfig(ConfigFile config)
         {
-            BaseMaxHealth = config.Bind("Providence P3 Character Stats", "Base Max Health", 1000f, "Providence P3' base health.");
+            BaseMaxHealth = config.Bind("Providence P3 Character Stats", "Base Max Health", 1200f, "Providence P3' base health.");
             BaseMoveSpeed = config.Bind("Providence P3 Character Stats", "Base Movement Speed", 10f, "Providence P3' base movement speed.");
             BaseDamage = config.Bind("Providence P3 Character Stats", "Base Damage", 16f, "Providence P3' base damage.");
             BaseArmor = config.Bind("Providence P3 Character Stats", "Base Armor", 20f, "Providence P3' base armor.");
 
-            LevelMaxHealth = config.Bind("Providence P3 Character Stats", "Health per Level", 300f, "Providence P3' health increase per level.");
+            LevelMaxHealth = config.Bind("Providence P3 Character Stats", "Health per Level", 360f, "Providence P3' health increase per level.");
             LevelDamage = config.Bind("Providence P3 Character Stats", "Damage per Level", 3.2f, "Providence P3' damage increase per level.");
             LevelArmor = config.Bind("Providence P3 Character Stats", "Armor per Level", 0f, "Providence P3' armor increase per level.");
 

@@ -118,6 +118,7 @@ namespace EnemiesReturns.Enemies.ContactLight.Providence
 
             if (damageReport.combinedHealthBeforeDamage - damageReport.damageDealt < body.maxHealth - (segmentHealthSize * (currentSegment + 1)) + 1 && currentSegmentStatus)
             {
+                CleanseSystem.CleanseBodyServer(body, true, false, false, true, false, false);
                 body.AddTimedBuff(Content.Buffs.ProvidenceImmuneToDamage, damageImmunityBuffDuration);
                 segmentStatus |= (uint)1 << currentSegment;
                 currentSegment++;

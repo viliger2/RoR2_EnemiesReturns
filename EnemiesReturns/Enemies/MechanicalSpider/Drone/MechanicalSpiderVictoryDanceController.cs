@@ -25,6 +25,9 @@ namespace EnemiesReturns.Enemies.MechanicalSpider.Drone
             TeleporterInteraction.onTeleporterChargedGlobal += TeleporterInteraction_onTeleporterChargedGlobal;
             onBossDeath += SpiderVictoryDanceController_onBossDeath;
             ModdedEntityStates.Judgement.Mission.Ending.onArraignDefeated += Ending_onArraignDefeated;
+            ModdedEntityStates.ContactLight.Mission.PostFight.onProvidenceDefeated += PostFight_onProvidenceDefeated;
+            ChampRushMissionController.onRitualCompletedServer += ChampRushMissionController_onRitualCompletedServer;
+            EntityStates.Missions.ProvidenceBossEncounter.BossDeath.onProvidenceDefeatedServer += BossDeath_onProvidenceDefeatedServer;
         }
 
         private void OnDisable()
@@ -36,6 +39,14 @@ namespace EnemiesReturns.Enemies.MechanicalSpider.Drone
             TeleporterInteraction.onTeleporterChargedGlobal -= TeleporterInteraction_onTeleporterChargedGlobal;
             onBossDeath -= SpiderVictoryDanceController_onBossDeath;
             ModdedEntityStates.Judgement.Mission.Ending.onArraignDefeated -= Ending_onArraignDefeated;
+            ModdedEntityStates.ContactLight.Mission.PostFight.onProvidenceDefeated -= PostFight_onProvidenceDefeated;
+            ChampRushMissionController.onRitualCompletedServer -= ChampRushMissionController_onRitualCompletedServer;
+            EntityStates.Missions.ProvidenceBossEncounter.BossDeath.onProvidenceDefeatedServer -= BossDeath_onProvidenceDefeatedServer;
+        }
+
+        private void BossDeath_onProvidenceDefeatedServer()
+        {
+            StartDancing();
         }
 
         private void Ending_onArraignDefeated()
@@ -49,6 +60,15 @@ namespace EnemiesReturns.Enemies.MechanicalSpider.Drone
         }
 
         private void TeleporterInteraction_onTeleporterChargedGlobal(TeleporterInteraction obj)
+        {
+            StartDancing();
+        }
+
+        private void PostFight_onProvidenceDefeated()
+        {
+            StartDancing();
+        }
+        private void ChampRushMissionController_onRitualCompletedServer()
         {
             StartDancing();
         }
