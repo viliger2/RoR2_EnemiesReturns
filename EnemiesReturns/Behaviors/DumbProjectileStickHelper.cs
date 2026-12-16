@@ -36,12 +36,13 @@ namespace EnemiesReturns.Behaviors
 
         private void OnStick()
         {
+            EnableShard();
+            //stickEvent fires on clients too, where sending a ClientRpc only logs "called on client"
             if (NetworkServer.active)
             {
                 overlapAttack.enabled = false;
+                RpcEnableShard();
             }
-            EnableShard();
-            RpcEnableShard();
         }
 
         private void EnableShard()

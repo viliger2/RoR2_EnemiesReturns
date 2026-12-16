@@ -29,6 +29,7 @@ namespace EnemiesReturns
     [BepInDependency(EliteReworksCompat.PLUGIN_GUID, BepInDependency.DependencyFlags.SoftDependency)]
     [BepInDependency(MoreStatsCompat.PLUGIN_GUID, BepInDependency.DependencyFlags.SoftDependency)]
     [BepInDependency(RiskyArtifafactsCompat.PLUGIN_GUID, BepInDependency.DependencyFlags.SoftDependency)]
+    [BepInDependency(LookingGlassCompat.PLUGIN_GUID, BepInDependency.DependencyFlags.SoftDependency)]
     [BepInDependency(R2API.PrefabAPI.PluginGUID)]
     [BepInDependency(R2API.DeployableAPI.PluginGUID)]
     [BepInDependency(R2API.DirectorAPI.PluginGUID)]
@@ -142,6 +143,11 @@ namespace EnemiesReturns
             else
             {
                 ShamanStuff.Hooks();
+            }
+
+            if (LookingGlassCompat.enabled)
+            {
+                LookingGlassCompat.Hooks();
             }
         }
 
