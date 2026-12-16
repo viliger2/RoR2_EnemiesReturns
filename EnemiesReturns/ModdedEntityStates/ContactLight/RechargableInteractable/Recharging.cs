@@ -10,7 +10,7 @@ namespace EnemiesReturns.ModdedEntityStates.ContactLight.RechargableInteractable
     [RegisterEntityState]
     public class Recharging : BaseRechargableInteractable
     {
-        public static float baseDuration = 60f;
+        public virtual float baseDuration { get; set; } = 60f;
 
         private Transform disabledLight;
 

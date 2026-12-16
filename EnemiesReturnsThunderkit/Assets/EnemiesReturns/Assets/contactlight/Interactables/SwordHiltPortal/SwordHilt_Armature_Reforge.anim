@@ -12399,6 +12399,13 @@ AnimationClip:
     floatParameter: 0
     intParameter: 0
     messageOptions: 0
+  - time: 4.5833335
+    functionName: SetChildEnable
+    data: SwordLight
+    objectReferenceParameter: {fileID: 0}
+    floatParameter: 0
+    intParameter: 1
+    messageOptions: 0
   - time: 5.3333335
     functionName: PlaySound
     data: ER_SwordHilt_SwordHum_Play

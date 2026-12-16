@@ -46,7 +46,7 @@ namespace EnemiesReturns.ModdedEntityStates.ContactLight.Mission
 
         public override void OnEnter()
         {
-            Utils.KillAllMonsters();
+            Utils.KillAllMonsters(killVoid: true);
             base.OnEnter();
             var childLocator = GetComponent<ChildLocator>();
             if (childLocator)

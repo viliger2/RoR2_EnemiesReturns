@@ -316,7 +316,7 @@ namespace EnemiesReturns
                     ModdedEntityStates.ContactLight.Providence.P2.NewPrimary.Swing2.acdPrefab = assets.First(acd => acd.name == "acdProviPrimaryForwardVelocitySwing2");
 
                     ModdedEntityStates.ContactLight.Providence.P3.NewPrimary.Swing1.acdPrefab = assets.First(acd => acd.name == "acdProviPrimaryForwardVelocitySwing1");
-                    ModdedEntityStates.ContactLight.Providence.P3.NewPrimary.Swing2.acdPrefab = assets.First(acd => acd.name == "acdProviPrimaryForwardVelocitySwing2");
+                    ModdedEntityStates.ContactLight.Providence.P3.NewPrimary.Swing2.acdPrefab = assets.First(acd => acd.name == "acdProviPrimaryForwardVelocitySwing1"); // yes, 1, because in p3 states are roughly the same lenght compared to previous phases
                 }));
 
                 Content.CostTypes.AccessCard = new CostTypeDef()

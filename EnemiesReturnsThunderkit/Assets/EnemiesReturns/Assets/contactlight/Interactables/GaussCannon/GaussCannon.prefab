@@ -252,7 +252,7 @@ MonoBehaviour:
     _typeName: EnemiesReturns.ModdedEntityStates.ContactLight.RechargableInteractable.Idle,
       EnemiesReturns, Version=0.0.0.0, Culture=neutral, PublicKeyToken=null
   mainStateType:
-    _typeName: EnemiesReturns.ModdedEntityStates.ContactLight.RechargableInteractable.Opening,
+    _typeName: EnemiesReturns.ModdedEntityStates.ContactLight.RechargableInteractable.GaussCannon.Opening,
       EnemiesReturns, Version=0.0.0.0, Culture=neutral, PublicKeyToken=null
   debug: 0
 --- !u!114 &6818442624114599102

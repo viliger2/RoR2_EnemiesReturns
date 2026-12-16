@@ -50,6 +50,7 @@ namespace EnemiesReturns.ModdedEntityStates.ContactLight.Providence.BaseStates.B
             this.forceForwardVelocity = true;
             this.forwardVelocityCurve = acdForwardVelocity.curve;
             this.damageType = RoR2.DamageTypeCombo.GenericPrimary;
+            this.ignoreAttackSpeed = true;
             base.OnEnter();
         }
 

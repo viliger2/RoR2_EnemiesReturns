@@ -40,6 +40,8 @@ namespace EnemiesReturns.ModdedEntityStates.ContactLight.Providence.BaseStates.B
 
         public abstract float minimalProjectileLifetime { get; }
 
+        public abstract DamageTypeCombo damageType { get; }
+
         private int totalProjectiles;
 
         private List<CharacterBody> activePlayers;
@@ -148,13 +150,15 @@ namespace EnemiesReturns.ModdedEntityStates.ContactLight.Providence.BaseStates.B
                         useFuseOverride = true,
                         useSpeedOverride = true,
                         speedOverride = projectileSpeed,
-                        projectilePrefab = projectileNormalPrefab
+                        projectilePrefab = projectileNormalPrefab,
+                        damageTypeOverride = damageType
                     };
                     if (isRed)
                     {
                         projectileInfo.projectilePrefab = projectileRedPrefab;
                         projectileInfo.damage = 99999f;
                         projectileInfo.damageTypeOverride |= DamageType.NonLethal | DamageType.BypassArmor | DamageType.BypassBlock | DamageType.BypassOneShotProtection;
+                        //projectileInfo.damageTypeOverride |= DamageType.NonLethal;
                     }
 
                     ProjectileManager.instance.FireProjectile(projectileInfo);

@@ -17,9 +17,9 @@ GameObject:
   - component: {fileID: 4858475832381552851}
   - component: {fileID: 1162282349616290818}
   - component: {fileID: 594961623809906774}
-  - component: {fileID: -7479396556143755670}
   - component: {fileID: 4114534686223976530}
   - component: {fileID: 3823735355819416839}
+  - component: {fileID: -7479396556143755670}
   - component: {fileID: -5740981471657444875}
   - component: {fileID: 8467567748382182381}
   - component: {fileID: 1486194903270019609}
@@ -283,63 +283,9 @@ MonoBehaviour:
   resetCurrentEnemyOnNextDriverSelection: 0
   noRepeat: 0
   nextHighPriorityOverride: {fileID: 0}
---- !u!114 &-7479396556143755670
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 8796795507270346501}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: -1811796171, guid: 951ce57ad999ac1f040a4dceb5f8b763, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 
-  customName: MeleeWthProjectiles
-  skillSlot: 0
-  requiredSkill: {fileID: 0}
-  forbiddenSkill: {fileID: 0}
-  additionalForbiddenSkills: []
-  requireSkillReady: 1
-  selectionRequiresSkillFullyStocked: 0
-  minTimeSinceSkillSlotLastActivated: -Infinity
-  maxTimeSinceSkillSlotLastActivated: Infinity
-  requireEquipmentReady: 0
-  minUserHealthFraction: -Infinity
-  maxUserHealthFraction: Infinity
-  minUserTimeSinceDamaged: -Infinity
-  maxUserTimeSinceDamaged: Infinity
-  minTargetHealthFraction: -Infinity
-  maxTargetHealthFraction: Infinity
-  minDistance: 0
-  maxDistance: 18
-  selectionRequiresTargetLoS: 1
-  selectionRequiresOnGround: 0
-  selectionRequiresTargetNonFlier: 0
-  selectionRequiresAimTarget: 0
-  selectionRequiresAimConfirmationByEnemy: 0
-  selectionRequiresAimConfirmationByLeader: 0
-  maxTimesSelected: -1
-  moveTargetType: 0
-  activationRequiresTargetLoS: 0
-  activationRequiresAimTargetLoS: 0
-  activationRequiresAimConfirmation: 0
-  movementType: 1
-  moveInputScale: 1
-  aimVectorDampTimeOverride: -1
-  aimVectorMaxSpeedOverride: -1
-  aimType: 2
-  ignoreNodeGraph: 0
-  shouldSprint: 0
-  shouldFireEquipment: 0
-  shouldJump: 0
-  shouldTapButton: 0
-  buttonPressType: 0
-  buttonEnsureReleasedForOneSample: 0
-  driverUpdateTimerOverride: -1
-  resetCurrentEnemyOnNextDriverSelection: 0
-  noRepeat: 0
-  nextHighPriorityOverride: {fileID: 0}
+  sortBeforeSkillDriverCustomName: 
+  sortBeforeSkillDriverRef: 
+  priority: 0
 --- !u!114 &4114534686223976530
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -397,6 +343,9 @@ MonoBehaviour:
   resetCurrentEnemyOnNextDriverSelection: 0
   noRepeat: 0
   nextHighPriorityOverride: {fileID: 0}
+  sortBeforeSkillDriverCustomName: 
+  sortBeforeSkillDriverRef: 
+  priority: 0
 --- !u!114 &3823735355819416839
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -454,6 +403,69 @@ MonoBehaviour:
   resetCurrentEnemyOnNextDriverSelection: 0
   noRepeat: 0
   nextHighPriorityOverride: {fileID: 0}
+  sortBeforeSkillDriverCustomName: 
+  sortBeforeSkillDriverRef: 
+  priority: 0
+--- !u!114 &-7479396556143755670
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 8796795507270346501}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: -1811796171, guid: 951ce57ad999ac1f040a4dceb5f8b763, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  customName: MeleeWthProjectiles
+  skillSlot: 0
+  requiredSkill: {fileID: 0}
+  forbiddenSkill: {fileID: 0}
+  additionalForbiddenSkills: []
+  requireSkillReady: 1
+  selectionRequiresSkillFullyStocked: 0
+  minTimeSinceSkillSlotLastActivated: -Infinity
+  maxTimeSinceSkillSlotLastActivated: Infinity
+  requireEquipmentReady: 0
+  minUserHealthFraction: -Infinity
+  maxUserHealthFraction: Infinity
+  minUserTimeSinceDamaged: -Infinity
+  maxUserTimeSinceDamaged: Infinity
+  minTargetHealthFraction: -Infinity
+  maxTargetHealthFraction: Infinity
+  minDistance: 0
+  maxDistance: 28
+  selectionRequiresTargetLoS: 1
+  selectionRequiresOnGround: 0
+  selectionRequiresTargetNonFlier: 0
+  selectionRequiresAimTarget: 0
+  selectionRequiresAimConfirmationByEnemy: 0
+  selectionRequiresAimConfirmationByLeader: 0
+  maxTimesSelected: -1
+  moveTargetType: 0
+  activationRequiresTargetLoS: 0
+  activationRequiresAimTargetLoS: 0
+  activationRequiresAimConfirmation: 0
+  movementType: 1
+  moveInputScale: 1
+  aimVectorDampTimeOverride: -1
+  aimVectorMaxSpeedOverride: -1
+  aimType: 2
+  ignoreNodeGraph: 0
+  shouldSprint: 0
+  shouldFireEquipment: 0
+  shouldJump: 0
+  shouldTapButton: 0
+  buttonPressType: 0
+  buttonEnsureReleasedForOneSample: 0
+  driverUpdateTimerOverride: -1
+  resetCurrentEnemyOnNextDriverSelection: 0
+  noRepeat: 0
+  nextHighPriorityOverride: {fileID: 0}
+  sortBeforeSkillDriverCustomName: 
+  sortBeforeSkillDriverRef: 
+  priority: 0
 --- !u!114 &-5740981471657444875
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -511,6 +523,9 @@ MonoBehaviour:
   resetCurrentEnemyOnNextDriverSelection: 0
   noRepeat: 0
   nextHighPriorityOverride: {fileID: 0}
+  sortBeforeSkillDriverCustomName: 
+  sortBeforeSkillDriverRef: 
+  priority: 0
 --- !u!114 &8467567748382182381
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -568,6 +583,9 @@ MonoBehaviour:
   resetCurrentEnemyOnNextDriverSelection: 0
   noRepeat: 0
   nextHighPriorityOverride: {fileID: 0}
+  sortBeforeSkillDriverCustomName: 
+  sortBeforeSkillDriverRef: 
+  priority: 0
 --- !u!114 &1486194903270019609
 MonoBehaviour:
   m_ObjectHideFlags: 0

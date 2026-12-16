@@ -2,6 +2,7 @@
 using EnemiesReturns.ModdedEntityStates.ContactLight.Providence.BaseStates.BaseSkulls;
 using EnemiesReturns.Reflection;
 using EntityStates;
+using RoR2;
 using UnityEngine;
 
 namespace EnemiesReturns.ModdedEntityStates.ContactLight.Providence.P1.SkullsAttack
@@ -32,6 +33,8 @@ namespace EnemiesReturns.ModdedEntityStates.ContactLight.Providence.P1.SkullsAtt
         public override int spawnOnPlayerEachCount => ProvidencePhase1.P1SkullDirectTargetEachOrb.Value;
 
         public override float minimalProjectileLifetime => ProvidencePhase1.P1SkullsMinimalLifetime.Value;
+
+        public override DamageTypeCombo damageType => DamageTypeCombo.Generic;
 
         public override EntityState GetNextState()
         {

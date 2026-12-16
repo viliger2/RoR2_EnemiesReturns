@@ -1,5 +1,6 @@
 ﻿using EnemiesReturns.Reflection;
 using EntityStates;
+using RoR2;
 using System;
 using System.Collections.Generic;
 using System.Text;
@@ -19,6 +20,10 @@ namespace EnemiesReturns.ModdedEntityStates.ContactLight.RechargableInteractable
             {
                 PlayAnimationOnAnimator(animator, "Base", "Opening");
             }
+            if (sfxLocator)
+            {
+                Util.PlaySound(sfxLocator.openSound, gameObject);
+            }
         }
 
         public override void FixedUpdate()
@@ -28,6 +33,11 @@ namespace EnemiesReturns.ModdedEntityStates.ContactLight.RechargableInteractable
             {
                 outer.SetNextState(new Recharging());
             }
+        }
+
+        public virtual EntityState GetNextState()
+        {
+            return new Recharging();
         }
     }
 }

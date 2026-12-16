@@ -200,6 +200,7 @@ MonoBehaviour:
   isPriorityTarget: 0
   isIgnoredByFriendlyProjectiles: 0
   bypassInvulnerable: 0
+  allowStick: 1
   damageModifier: 0
   hurtBoxGroup: {fileID: 5063133974764941346}
   indexInGroup: 12
@@ -299,6 +300,7 @@ MonoBehaviour:
   isPriorityTarget: 0
   isIgnoredByFriendlyProjectiles: 0
   bypassInvulnerable: 0
+  allowStick: 1
   damageModifier: 0
   hurtBoxGroup: {fileID: 5063133974764941346}
   indexInGroup: 2
@@ -474,6 +476,7 @@ MonoBehaviour:
   isPriorityTarget: 0
   isIgnoredByFriendlyProjectiles: 0
   bypassInvulnerable: 0
+  allowStick: 1
   damageModifier: 0
   hurtBoxGroup: {fileID: 5063133974764941346}
   indexInGroup: 0
@@ -6063,6 +6066,7 @@ MonoBehaviour:
   isPriorityTarget: 0
   isIgnoredByFriendlyProjectiles: 0
   bypassInvulnerable: 0
+  allowStick: 1
   damageModifier: 0
   hurtBoxGroup: {fileID: 5063133974764941346}
   indexInGroup: 3
@@ -6176,6 +6180,7 @@ MonoBehaviour:
   isPriorityTarget: 0
   isIgnoredByFriendlyProjectiles: 0
   bypassInvulnerable: 0
+  allowStick: 1
   damageModifier: 0
   hurtBoxGroup: {fileID: 5063133974764941346}
   indexInGroup: 4
@@ -6244,6 +6249,7 @@ MonoBehaviour:
   isPriorityTarget: 0
   isIgnoredByFriendlyProjectiles: 0
   bypassInvulnerable: 0
+  allowStick: 1
   damageModifier: 0
   hurtBoxGroup: {fileID: 5063133974764941346}
   indexInGroup: 13
@@ -11387,6 +11393,7 @@ MonoBehaviour:
   isPriorityTarget: 0
   isIgnoredByFriendlyProjectiles: 0
   bypassInvulnerable: 0
+  allowStick: 1
   damageModifier: 0
   hurtBoxGroup: {fileID: 5063133974764941346}
   indexInGroup: 10
@@ -16542,6 +16549,7 @@ MonoBehaviour:
   isPriorityTarget: 0
   isIgnoredByFriendlyProjectiles: 0
   bypassInvulnerable: 0
+  allowStick: 1
   damageModifier: 0
   hurtBoxGroup: {fileID: 5063133974764941346}
   indexInGroup: 1
@@ -22216,12 +22224,14 @@ MonoBehaviour:
   CharacterIsVisible: 0
   cost: -1
   dontCull: 0
+  ignoreAsTarget: 0
   BaseImportance: 0
   Importance: -1
   inLava: 0
   baseNameToken: ENEMIES_RETURNS_CONTACTLIGHT_PROVIDENCEP1_BODY_NAME
   subtitleNameToken: ENEMIES_RETURNS_CONTACTLIGHT_PROVIDENCEP1_BODY_SUBTITLE
   bodyFlags: 608273
+  bodyTags: 
   lavaCooldown: 0.2
   shieldBrokeSinceDangerCheck: 0
   rootMotionInMainState: 0
@@ -22285,6 +22295,7 @@ MonoBehaviour:
   limitCooldown: 0
   minCooldownCoefficient: 0
   hullClassification: 1
+  isFlier: 0
   portraitIcon: {fileID: 2800000, guid: 35945dd87e99bed42975d32c15508d04, type: 3}
   bodyColor: {r: 0.47058827, g: 0.4784314, b: 0.4784314, a: 1}
   doNotReassignToTeamBasedCollisionLayer: 0
@@ -22292,7 +22303,6 @@ MonoBehaviour:
   hideExtraEffects: 0
   altDeathBodyName: 
   vehicleIdleStateMachine: []
-  isNotFlying: 0
   currentVehicle: {fileID: 0}
   preferredPodPrefab: {fileID: 0}
   preferredInitialStateType:
@@ -22677,6 +22687,10 @@ MonoBehaviour:
   KillRemainingMovementWhenExceedMaxMovementIterations: 1
   timeUntilUpdate: 0
   playerCharacter: 1
+  logDepenGroundCheck: 0
+  logDepenCheap: 0
+  debugDisableDepenProtection: 0
+  debugDisableDepenPriorityProtection: 0
 --- !u!114 &2859791027360040491
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -22736,6 +22750,7 @@ MonoBehaviour:
     idInternal: 0
     valueGuidInternal: 
     WwiseObjectReference: {fileID: 0}
+  fullRestockOnStart: 1
   hasExecutedSuccessfully: 0
 --- !u!114 &3602628820203683220
 MonoBehaviour:
@@ -22758,6 +22773,7 @@ MonoBehaviour:
     idInternal: 0
     valueGuidInternal: 
     WwiseObjectReference: {fileID: 0}
+  fullRestockOnStart: 1
   hasExecutedSuccessfully: 0
 --- !u!114 &4670884398897931420
 MonoBehaviour:
@@ -22780,6 +22796,7 @@ MonoBehaviour:
     idInternal: 0
     valueGuidInternal: 
     WwiseObjectReference: {fileID: 0}
+  fullRestockOnStart: 1
   hasExecutedSuccessfully: 0
 --- !u!114 &-4561139627196630957
 MonoBehaviour:
@@ -22802,6 +22819,7 @@ MonoBehaviour:
     idInternal: 0
     valueGuidInternal: 
     WwiseObjectReference: {fileID: 0}
+  fullRestockOnStart: 1
   hasExecutedSuccessfully: 0
 --- !u!114 &2558075397671752026
 MonoBehaviour:
@@ -22846,6 +22864,7 @@ MonoBehaviour:
     idInternal: 0
     valueGuidInternal: 
     WwiseObjectReference: {fileID: 0}
+  fullRestockOnStart: 1
   hasExecutedSuccessfully: 0
 --- !u!114 &-3593341228920075978
 MonoBehaviour:
@@ -22860,7 +22879,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   body: {fileID: 2963873619053843280}
-  segments: 2
+  segments: 3
   damageImmunityBuffDuration: 10
   shieldDestroyEffect: {fileID: 1333522165216002, guid: a3dc33e05deab934ab2dd9936771505f, type: 3}
   shieldDestroyEffectChildName: Chest
@@ -23029,6 +23048,7 @@ MonoBehaviour:
   isPriorityTarget: 0
   isIgnoredByFriendlyProjectiles: 0
   bypassInvulnerable: 0
+  allowStick: 1
   damageModifier: 0
   hurtBoxGroup: {fileID: 5063133974764941346}
   indexInGroup: 5
@@ -28144,6 +28164,7 @@ MonoBehaviour:
   isPriorityTarget: 0
   isIgnoredByFriendlyProjectiles: 0
   bypassInvulnerable: 0
+  allowStick: 1
   damageModifier: 0
   hurtBoxGroup: {fileID: 5063133974764941346}
   indexInGroup: 7
@@ -33206,6 +33227,7 @@ MonoBehaviour:
   isPriorityTarget: 0
   isIgnoredByFriendlyProjectiles: 0
   bypassInvulnerable: 0
+  allowStick: 1
   damageModifier: 0
   hurtBoxGroup: {fileID: 5063133974764941346}
   indexInGroup: 6
@@ -33364,6 +33386,7 @@ MonoBehaviour:
   isPriorityTarget: 0
   isIgnoredByFriendlyProjectiles: 0
   bypassInvulnerable: 0
+  allowStick: 1
   damageModifier: 0
   hurtBoxGroup: {fileID: 5063133974764941346}
   indexInGroup: 9
@@ -33910,6 +33933,7 @@ MonoBehaviour:
   isPriorityTarget: 0
   isIgnoredByFriendlyProjectiles: 0
   bypassInvulnerable: 0
+  allowStick: 1
   damageModifier: 0
   hurtBoxGroup: {fileID: 5063133974764941346}
   indexInGroup: 11
@@ -34035,6 +34059,100 @@ Transform:
   m_Father: {fileID: 5243392485844737769}
   m_RootOrder: 3
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!1 &8477493659644711933
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 8177025768403026784}
+  - component: {fileID: 4078060500239876594}
+  m_Layer: 0
+  m_Name: SwordLight
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &8177025768403026784
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 8477493659644711933}
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: -0, y: 0.141, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 6868400192461458107}
+  m_RootOrder: 1
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!108 &4078060500239876594
+Light:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 8477493659644711933}
+  m_Enabled: 1
+  serializedVersion: 10
+  m_Type: 2
+  m_Shape: 0
+  m_Color: {r: 0.15686275, g: 0.7058824, b: 0.7803922, a: 1}
+  m_Intensity: 7
+  m_Range: 15
+  m_SpotAngle: 30
+  m_InnerSpotAngle: 21.80208
+  m_CookieSize: 10
+  m_Shadows:
+    m_Type: 0
+    m_Resolution: -1
+    m_CustomResolution: -1
+    m_Strength: 1
+    m_Bias: 0.05
+    m_NormalBias: 0.4
+    m_NearPlane: 0.2
+    m_CullingMatrixOverride:
+      e00: 1
+      e01: 0
+      e02: 0
+      e03: 0
+      e10: 0
+      e11: 1
+      e12: 0
+      e13: 0
+      e20: 0
+      e21: 0
+      e22: 1
+      e23: 0
+      e30: 0
+      e31: 0
+      e32: 0
+      e33: 1
+    m_UseCullingMatrixOverride: 0
+  m_Cookie: {fileID: 0}
+  m_DrawHalo: 0
+  m_Flare: {fileID: 0}
+  m_RenderMode: 0
+  m_CullingMask:
+    serializedVersion: 2
+    m_Bits: 4294967295
+  m_RenderingLayerMask: 1
+  m_Lightmapping: 4
+  m_LightShadowCasterMode: 0
+  m_AreaSize: {x: 1, y: 1}
+  m_BounceIntensity: 1
+  m_ColorTemperature: 6570
+  m_UseColorTemperature: 0
+  m_BoundingSphereOverride: {x: 0, y: 0, z: 0, w: 0}
+  m_UseBoundingSphereOverride: 0
+  m_UseViewFrustumForShadowCasterCull: 1
+  m_ShadowRadius: 0
+  m_ShadowAngle: 0
 --- !u!1 &8485931639461801333
 GameObject:
   m_ObjectHideFlags: 0
@@ -34145,6 +34263,7 @@ MonoBehaviour:
   isPriorityTarget: 0
   isIgnoredByFriendlyProjectiles: 0
   bypassInvulnerable: 0
+  allowStick: 1
   damageModifier: 0
   hurtBoxGroup: {fileID: 5063133974764941346}
   indexInGroup: 8
@@ -37355,6 +37474,8 @@ MonoBehaviour:
     transform: {fileID: 7716216493065425185}
   - name: FootR
     transform: {fileID: 9188146047084806698}
+  - name: SwordLight
+    transform: {fileID: 8177025768403026784}
 --- !u!114 &4809091840751111678
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -37897,6 +38018,8 @@ MonoBehaviour:
     ignoresMaterialOverrides: 1
   fullBodyPing: 0
   baseLightInfos:
+  - light: {fileID: 4078060500239876594}
+    defaultColor: {r: 0.15686275, g: 0.7058824, b: 0.7803922, a: 1}
   - light: {fileID: 7359145791607205021}
     defaultColor: {r: 0, g: 1, b: 0.85490197, a: 1}
   visbilityAffectedByHollow: 0
@@ -38286,6 +38409,11 @@ MonoBehaviour:
   m_ReferenceObject: {fileID: 0}
   m_DistanceToObject: 20
   neverOptimize: 0
+--- !u!4 &6868400192461458107 stripped
+Transform:
+  m_CorrespondingSourceObject: {fileID: -8158819217091811603, guid: 459b158b032e76b4898c67710d307f70, type: 3}
+  m_PrefabInstance: {fileID: 5879300551241329750}
+  m_PrefabAsset: {fileID: 0}
 --- !u!4 &7254766215909290850 stripped
 Transform:
   m_CorrespondingSourceObject: {fileID: 3835206354490384180, guid: 459b158b032e76b4898c67710d307f70, type: 3}

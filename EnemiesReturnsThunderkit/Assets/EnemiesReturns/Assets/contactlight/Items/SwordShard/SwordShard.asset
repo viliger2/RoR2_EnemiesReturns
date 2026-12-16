@@ -25,8 +25,14 @@ MonoBehaviour:
     m_SubObjectName: 
     m_SubObjectType: 
   pickupIconSprite: {fileID: 21300000, guid: 98d03a92aaa213d49b2f5eb7c6b11382, type: 3}
+  pickupIconSpriteReference:
+    m_AssetGUID: 
+    m_SubObjectName: 
+    m_SubObjectType: 
+  itemPickupSpawnSound: 
+  itemPickupDestroySound: 
   isConsumed: 0
   hidden: 0
   canRemove: 1
-  tags: 09000000040000000c0000000d0000000f000000
+  tags: 09000000040000000c0000000d0000000f0000002900000020000000
   requiredExpansion: {fileID: 0}

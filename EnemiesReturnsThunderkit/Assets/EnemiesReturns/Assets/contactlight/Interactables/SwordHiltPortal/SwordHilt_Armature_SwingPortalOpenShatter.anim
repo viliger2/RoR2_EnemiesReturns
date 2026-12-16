@@ -10674,6 +10674,13 @@ AnimationClip:
     floatParameter: 0
     intParameter: 0
     messageOptions: 0
+  - time: 2.25
+    functionName: SetChildEnable
+    data: SwordLight
+    objectReferenceParameter: {fileID: 0}
+    floatParameter: 0
+    intParameter: 0
+    messageOptions: 0
   - time: 2.375
     functionName: SetChildEnable
     data: Shard1Renderer

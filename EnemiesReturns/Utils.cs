@@ -507,20 +507,32 @@ namespace EnemiesReturns
             return Configuration.Judgement.Judgement.EnableKarma.Value && KarmaManager.instance.GetEffectiveKarma() >= requiredKarma;
         }
 
-        public static void KillAllMonsters()
+        public static void KillAllMonsters(bool killMonsters = true, bool killVoid = false)
         {
             if (!NetworkServer.active)
             {
                 return;
             }
-            foreach (TeamComponent item in new List<TeamComponent>(TeamComponent.GetTeamMembers(TeamIndex.Monster)))
+            if (killMonsters)
             {
-                if ((bool)item)
+                KillTeam(TeamIndex.Monster);
+            }
+            if (killVoid)
+            {
+                KillTeam(TeamIndex.Void);
+            }
+
+            void KillTeam(TeamIndex teamIndex)
+            {
+                foreach (TeamComponent item in new List<TeamComponent>(TeamComponent.GetTeamMembers(teamIndex)))
                 {
-                    HealthComponent component = item.GetComponent<HealthComponent>();
-                    if ((bool)component)
+                    if ((bool)item)
                     {
-                        component.Suicide();
+                        HealthComponent component = item.GetComponent<HealthComponent>();
+                        if ((bool)component)
+                        {
+                            component.Suicide();
+                        }
                     }
                 }
             }

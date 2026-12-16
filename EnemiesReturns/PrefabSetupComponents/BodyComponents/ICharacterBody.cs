@@ -58,6 +58,8 @@ namespace EnemiesReturns.Components.BodyComponents
             public bool isChampion = false;
             public EntityStates.SerializableEntityStateType preferredInitialStateType;
 
+            public bool isFlier = false;
+
             public bool autoCalculateStats
             {
                 get => _autoCalculateStats;
@@ -142,6 +144,8 @@ namespace EnemiesReturns.Components.BodyComponents
                 body.bodyColor = bodyParams.bodyColor;
                 body.isChampion = bodyParams.isChampion;
                 body.preferredInitialStateType = bodyParams.preferredInitialStateType;
+                
+                body.isFlier = bodyParams.isFlier;
             }
             return body;
         }

@@ -15,7 +15,7 @@ namespace EnemiesReturns.ModdedEntityStates.ContactLight.Providence.P3.NewPrimar
     [RegisterEntityState]
     public class FireClones : BaseState
     {
-        public static float baseDuration = 2f;
+        public static float baseDuration = 1.75f;
 
         public static float basePatternSetupDelay = 0.1f;
 
@@ -118,6 +118,7 @@ namespace EnemiesReturns.ModdedEntityStates.ContactLight.Providence.P3.NewPrimar
                 {
                     SetupPattern();
                     SpawnEffects();
+                    StartAimMode();
                 }
                 spawnedEffects = true;
             }
@@ -131,11 +132,15 @@ namespace EnemiesReturns.ModdedEntityStates.ContactLight.Providence.P3.NewPrimar
                 spawnedProjectiles = true;
             }
 
-            if(isAuthority && fixedAge > duration)
+            if (!spawnedEffects)
+            {
+                characterDirection.forward = GetAimRay().direction.normalized;
+            }
+
+            if (isAuthority && fixedAge > duration)
             {
                 outer.SetNextStateToMain();
             }
-
         }
 
         public override void OnExit()

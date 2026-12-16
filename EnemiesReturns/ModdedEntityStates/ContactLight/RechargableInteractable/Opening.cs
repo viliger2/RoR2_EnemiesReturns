@@ -31,8 +31,13 @@ namespace EnemiesReturns.ModdedEntityStates.ContactLight.RechargableInteractable
             base.FixedUpdate();
             if(fixedAge > baseDuration && isAuthority)
             {
-                outer.SetNextState(new Recharging());
+                outer.SetNextState(GetNextState());
             }
+        }
+
+        public virtual EntityState GetNextState()
+        {
+            return new Recharging();
         }
     }
 }
