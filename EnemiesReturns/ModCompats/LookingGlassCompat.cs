@@ -42,13 +42,13 @@ namespace EnemiesReturns.ModCompats
         private struct Line
         {
             public string description; 
-            public StatType valueType; 
-            public Units units;
+            public int valueType; 
+            public int units;
             public Line(string d, StatType v, Units u) 
             { 
                 description = d; 
-                valueType = v; 
-                units = u; 
+                valueType = (int)v; 
+                units = (int)u; 
             }
         }
 
@@ -59,8 +59,8 @@ namespace EnemiesReturns.ModCompats
             foreach (var l in lines) 
             { 
                 def.descriptions.Add(l.description); 
-                def.valueTypes.Add(l.valueType); 
-                def.measurementUnits.Add(l.units); 
+                def.valueTypes.Add((StatType)l.valueType); 
+                def.measurementUnits.Add((Units)l.units); 
             }
             return def;
         }
