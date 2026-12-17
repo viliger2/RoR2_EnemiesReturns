@@ -26,8 +26,6 @@ namespace EnemiesReturns.ModdedEntityStates.Judgement.Mission
 
         private List<ScriptedCombatEncounter> combatEncounters = new List<ScriptedCombatEncounter>();
 
-        private GameObject effectInstance;
-
         public override void OnEnter()
         {
             Utils.KillAllMonsters();
@@ -168,10 +166,6 @@ namespace EnemiesReturns.ModdedEntityStates.Judgement.Mission
                 {
                     encounter.combatSquad.onMemberAddedServer -= CombatSquad_onMemberAddedServer;
                 }
-            }
-            if (effectInstance)
-            {
-                UnityEngine.Object.Destroy(effectInstance);
             }
             combatEncounters = null;
             phaseControllerObject.SetActive(false);

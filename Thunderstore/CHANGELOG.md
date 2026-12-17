@@ -1,4 +1,21 @@
 <details>
+<summary>0.7.37</summary>
+
+* Added LookingGlass support for items and equipment.
+  * _Thanks Phreel!_
+  * _Also LookingGlass doesn't support localization for description strings outside of buffs (???) so for now everything is in English only. Buff support might come in the future._
+* Fixed Swift log being unlocked by default. 
+* Fixed Colossus Laser Barrage spamming log with lots of messages on clients.
+  * _Thanks Phreel!_
+* Added isFlier flag to Swift and Archer Bug.
+  * _SS2 changelog told me it is important._
+* Fixed potential NRE on killing Ifrit's pillars.
+* Judgement
+  * Fixed boss health bar not being blue.
+  * Fixed additional karma wave throwing errors and not showing health bars on clients.
+  * Fixed lasers appearing in Phase 2 outside of karma.
+</details>
+<details>
 <summary>0.7.36</summary>
 
 * Fixed potential OOB exception related to Anointed skin on stage start. 
