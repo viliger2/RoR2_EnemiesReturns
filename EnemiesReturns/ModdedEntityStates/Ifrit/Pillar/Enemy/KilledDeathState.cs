@@ -33,6 +33,7 @@ namespace EnemiesReturns.ModdedEntityStates.Ifrit.Pillar.Enemy
         public override void OnEnter()
         {
             var childLocator = GetModelChildLocator();
+            initialFireballLocation = transform.position;
             if (childLocator)
             {
                 fireball = childLocator.FindChild("Fireball");
@@ -72,10 +73,11 @@ namespace EnemiesReturns.ModdedEntityStates.Ifrit.Pillar.Enemy
                         falloffModel = BlastAttack.FalloffModel.None,
                         baseForce = force,
                         losType = ignoresLoS ? BlastAttack.LoSType.None : BlastAttack.LoSType.NearestHit,
+                        attackerFiltering = AttackerFiltering.NeverHitSelf,
+                        damageType = DamageTypeCombo.Generic,
                         teamIndex = TeamIndex.Player // hardcoding since we have no idea who killed it, also means if player's ifrit tower gets killed by monsters at least it wont kill his allies
                     };
-                    blastAttack.damageType.damageType = DamageType.IgniteOnHit;
-                    blastAttack.attackerFiltering = AttackerFiltering.NeverHitSelf;
+                    blastAttack.damageType |= DamageType.IgniteOnHit;
                     blastAttack.Fire();
                 }
                 if (explosionPrefab)
@@ -83,7 +85,10 @@ namespace EnemiesReturns.ModdedEntityStates.Ifrit.Pillar.Enemy
                     EffectManager.SpawnEffect(explosionPrefab, new EffectData { origin = initialFireballLocation, scale = 5f * (radius / 30f) }, false);
                 }
                 Util.PlaySound("ER_Ifrit_Pillar_Explosion_Play", gameObject);
-                UnityEngine.GameObject.Destroy(fireball.gameObject);
+                if (fireball)
+                {
+                    UnityEngine.GameObject.Destroy(fireball.gameObject);
+                }
                 hasExploded = true;
             }
             base.FixedUpdate();
