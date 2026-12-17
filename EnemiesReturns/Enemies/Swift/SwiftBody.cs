@@ -110,7 +110,8 @@ namespace EnemiesReturns.Enemies.Swift
                 levelDamage = Configuration.Swift.LevelDamage.Value,
                 levelArmor = Configuration.Swift.LevelArmor.Value,
                 hullClassification = HullClassification.Human,
-                bodyColor = Color.green
+                bodyColor = Color.green,
+                isFlier = true
             };
         }
 

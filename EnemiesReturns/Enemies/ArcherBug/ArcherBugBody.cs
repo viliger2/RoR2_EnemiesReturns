@@ -141,6 +141,7 @@ namespace EnemiesReturns.Enemies.ArcherBug
                 baseJumpPower = Configuration.ArcherBug.BaseJumpPower.Value,
                 isChampion = false,
                 autoCalculateStats = true,
+                isFlier = true
             };
         }
 
