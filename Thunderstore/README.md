@@ -224,6 +224,7 @@ Special thanks to
 * [TheTimesweeper](https://thunderstore.io/package/TheTimesweeper/) - explaining how to make landing animation work
 * Hyperinvox - new and shiny banner
 * /vm/ - telling me to fix my (viliger's) shit.
+* [Phreel](https://thunderstore.io/c/riskofrain2/p/Phreel/) - bug fixes and LookingGlass support
 * Translations:
 	* pt-BR by [Kauzok](https://github.com/Kauzok)
 	* es-ES by Manuerth
