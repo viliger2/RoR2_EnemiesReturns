@@ -29,6 +29,11 @@ namespace EnemiesReturns.ModdedEntityStates.ContactLight.Providence.P3.Special
             }
         }
 
+        public override InterruptPriority GetMinimumInterruptPriority()
+        {
+            return InterruptPriority.Death;
+        }
+
         public override void OnExit()
         {
             base.OnExit();

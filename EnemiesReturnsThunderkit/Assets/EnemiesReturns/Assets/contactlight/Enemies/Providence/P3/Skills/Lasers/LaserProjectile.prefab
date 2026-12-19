@@ -11,7 +11,6 @@ GameObject:
   - component: {fileID: 600069764802224003}
   - component: {fileID: 6041661842557482738}
   - component: {fileID: 2120419351392140035}
-  - component: {fileID: 8612298165129716649}
   m_Layer: 0
   m_Name: Cube
   m_TagString: EditorOnly
@@ -84,19 +83,6 @@ MeshRenderer:
   m_SortingLayer: 0
   m_SortingOrder: 0
   m_AdditionalVertexStreams: {fileID: 0}
---- !u!65 &8612298165129716649
-BoxCollider:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 105873765195810235}
-  m_Material: {fileID: 0}
-  m_IsTrigger: 0
-  m_Enabled: 1
-  serializedVersion: 2
-  m_Size: {x: 1, y: 1, z: 1}
-  m_Center: {x: 0, y: 0, z: 0}
 --- !u!1 &359478249250970211
 GameObject:
   m_ObjectHideFlags: 0
@@ -122,7 +108,7 @@ Transform:
   m_GameObject: {fileID: 359478249250970211}
   m_LocalRotation: {x: -0, y: 0.9238795, z: -0, w: 0.38268346}
   m_LocalPosition: {x: 0, y: 15.499999, z: 0}
-  m_LocalScale: {x: 3, y: 4, z: 50}
+  m_LocalScale: {x: 3, y: 3, z: 50}
   m_ConstrainProportionsScale: 0
   m_Children:
   - {fileID: 8065011755972769616}
@@ -487,6 +473,8 @@ MonoBehaviour:
   cannotBeDeleted: 1
   doNotPerformImpactOnCollision: 0
   authorityHandlesCollisionEvents: 0
+  filterOutOwnerColliders: 0
+  ignoreCollisionsWithAlliedTeam: 0
   flightSoundLoop: {fileID: 11400000, guid: 2b94f980ac090f04191ae300fddfac1c, type: 2}
   canImpactOnTrigger: 0
   allowPrediction: 1
@@ -494,6 +482,7 @@ MonoBehaviour:
   localCollisionHappened: 0
   procCoefficient: 1
   combo: 0
+  ghostDisplacementDecayDuration: 0.75
   CheckChildrenForCollidersAndIncludeDisabled: 0
   CanBeParried: 1
 --- !u!114 &7242291295002464609
@@ -644,7 +633,6 @@ GameObject:
   - component: {fileID: 4916252568634304655}
   - component: {fileID: 4237389493496897321}
   - component: {fileID: 4195644125166428930}
-  - component: {fileID: 9160482881720232447}
   m_Layer: 0
   m_Name: Cube
   m_TagString: EditorOnly
@@ -717,19 +705,6 @@ MeshRenderer:
   m_SortingLayer: 0
   m_SortingOrder: 0
   m_AdditionalVertexStreams: {fileID: 0}
---- !u!65 &9160482881720232447
-BoxCollider:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 2557584618372867032}
-  m_Material: {fileID: 0}
-  m_IsTrigger: 0
-  m_Enabled: 1
-  serializedVersion: 2
-  m_Size: {x: 1, y: 1, z: 1}
-  m_Center: {x: 0, y: 0, z: 0}
 --- !u!1 &2646246593956690368
 GameObject:
   m_ObjectHideFlags: 0
@@ -755,7 +730,7 @@ Transform:
   m_GameObject: {fileID: 2646246593956690368}
   m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
   m_LocalPosition: {x: 0, y: 0.49999997, z: 0}
-  m_LocalScale: {x: 3, y: 4, z: 50}
+  m_LocalScale: {x: 3, y: 3, z: 50}
   m_ConstrainProportionsScale: 0
   m_Children:
   - {fileID: 6727152212790212776}
@@ -843,8 +818,8 @@ LineRenderer:
   m_SortingLayer: 0
   m_SortingOrder: 0
   m_Positions:
-  - {x: 34.80404, y: 37.24679, z: 621.85156}
-  - {x: 32.363148, y: 22.496641, z: 670.03534}
+  - {x: 1.8508673, y: 28.617802, z: -25.039345}
+  - {x: -0.59002155, y: 13.867649, z: 23.144444}
   m_Parameters:
     serializedVersion: 3
     widthMultiplier: 12
@@ -1277,7 +1252,6 @@ GameObject:
   - component: {fileID: 6774039129008950585}
   - component: {fileID: 5332432390261028240}
   - component: {fileID: 7296904259993043799}
-  - component: {fileID: 5115484276484015010}
   m_Layer: 0
   m_Name: Cube
   m_TagString: EditorOnly
@@ -1350,19 +1324,6 @@ MeshRenderer:
   m_SortingLayer: 0
   m_SortingOrder: 0
   m_AdditionalVertexStreams: {fileID: 0}
---- !u!65 &5115484276484015010
-BoxCollider:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 3890708168087270605}
-  m_Material: {fileID: 0}
-  m_IsTrigger: 0
-  m_Enabled: 1
-  serializedVersion: 2
-  m_Size: {x: 1, y: 1, z: 1}
-  m_Center: {x: 0, y: 0, z: 0}
 --- !u!1 &3900565056722289262
 GameObject:
   m_ObjectHideFlags: 0
@@ -1420,7 +1381,7 @@ Transform:
   m_GameObject: {fileID: 4287106068444160028}
   m_LocalRotation: {x: -0, y: 0.7071068, z: -0, w: 0.7071068}
   m_LocalPosition: {x: 0, y: 0.49999997, z: 0}
-  m_LocalScale: {x: 3, y: 4, z: 50}
+  m_LocalScale: {x: 3, y: 3, z: 50}
   m_ConstrainProportionsScale: 0
   m_Children:
   - {fileID: 3504546140793215558}
@@ -1668,8 +1629,8 @@ LineRenderer:
   m_SortingLayer: 0
   m_SortingOrder: 0
   m_Positions:
-  - {x: 32.890133, y: 57.73722, z: 646.7984}
-  - {x: 32.890133, y: 15.63722, z: 646.7984}
+  - {x: 0.00000010430813, y: 49.39999, z: 0.0000036507845}
+  - {x: 0.00000010430813, y: 7.29999, z: -0.00000052154064}
   m_Parameters:
     serializedVersion: 3
     widthMultiplier: 17
@@ -1860,7 +1821,6 @@ GameObject:
   - component: {fileID: 5757531154542811618}
   - component: {fileID: 8921672715818650085}
   - component: {fileID: 2149676177976589961}
-  - component: {fileID: 5833214243568104424}
   m_Layer: 0
   m_Name: Cube
   m_TagString: EditorOnly
@@ -1933,19 +1893,6 @@ MeshRenderer:
   m_SortingLayer: 0
   m_SortingOrder: 0
   m_AdditionalVertexStreams: {fileID: 0}
---- !u!65 &5833214243568104424
-BoxCollider:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 5234409106085365146}
-  m_Material: {fileID: 0}
-  m_IsTrigger: 0
-  m_Enabled: 1
-  serializedVersion: 2
-  m_Size: {x: 1, y: 1, z: 1}
-  m_Center: {x: 0, y: 0, z: 0}
 --- !u!1 &5562203484437748383
 GameObject:
   m_ObjectHideFlags: 0
@@ -2185,7 +2132,7 @@ Transform:
   m_GameObject: {fileID: 6331986894913293308}
   m_LocalRotation: {x: -0, y: 0.38268343, z: -0, w: 0.92387956}
   m_LocalPosition: {x: 0, y: 15.499999, z: 0}
-  m_LocalScale: {x: 3, y: 4, z: 50}
+  m_LocalScale: {x: 3, y: 3, z: 50}
   m_ConstrainProportionsScale: 0
   m_Children:
   - {fileID: 508530079700015589}
@@ -2453,8 +2400,8 @@ LineRenderer:
   m_SortingLayer: 0
   m_SortingOrder: 0
   m_Positions:
-  - {x: 7.033701, y: 34.937004, z: 648.05994}
-  - {x: 56.386284, y: 24.494755, z: 647.3634}
+  - {x: -25.919468, y: 26.308016, z: 1.1690259}
+  - {x: 23.433115, y: 15.865766, z: 0.47250652}
   m_Parameters:
     serializedVersion: 3
     widthMultiplier: 12
@@ -2713,8 +2660,8 @@ LineRenderer:
   m_SortingLayer: 0
   m_SortingOrder: 0
   m_Positions:
-  - {x: 16.043646, y: 38.041683, z: 627.9984}
-  - {x: 48.417656, y: 54.257927, z: 663.129}
+  - {x: -17.019772, y: 30.131624, z: -18.837488}
+  - {x: 15.354237, y: 46.347862, z: 16.293116}
   m_Parameters:
     serializedVersion: 3
     widthMultiplier: 12
@@ -2905,7 +2852,6 @@ GameObject:
   - component: {fileID: 7347810057838680221}
   - component: {fileID: 345247221606702282}
   - component: {fileID: 8287835839049801861}
-  - component: {fileID: 4021224478347600100}
   m_Layer: 0
   m_Name: Cube
   m_TagString: EditorOnly
@@ -2978,19 +2924,6 @@ MeshRenderer:
   m_SortingLayer: 0
   m_SortingOrder: 0
   m_AdditionalVertexStreams: {fileID: 0}
---- !u!65 &4021224478347600100
-BoxCollider:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 7902668335638089624}
-  m_Material: {fileID: 0}
-  m_IsTrigger: 0
-  m_Enabled: 1
-  serializedVersion: 2
-  m_Size: {x: 1, y: 1, z: 1}
-  m_Center: {x: 0, y: 0, z: 0}
 --- !u!1 &8245506782295260567
 GameObject:
   m_ObjectHideFlags: 0
@@ -3148,8 +3081,8 @@ LineRenderer:
   m_SortingLayer: 0
   m_SortingOrder: 0
   m_Positions:
-  - {x: 15.299767, y: 41.086132, z: 666.12427}
-  - {x: 49.06116, y: 51.624283, z: 630.14764}
+  - {x: -17.763655, y: 33.176067, z: 19.288391}
+  - {x: 15.997741, y: 43.714226, z: -16.688242}
   m_Parameters:
     serializedVersion: 3
     widthMultiplier: 12
@@ -3490,7 +3423,6 @@ GameObject:
   - component: {fileID: 1093487391774370090}
   - component: {fileID: 2970015762833571537}
   - component: {fileID: 5765647921730870319}
-  - component: {fileID: 2878438654239785325}
   m_Layer: 0
   m_Name: Cube
   m_TagString: EditorOnly
@@ -3563,19 +3495,6 @@ MeshRenderer:
   m_SortingLayer: 0
   m_SortingOrder: 0
   m_AdditionalVertexStreams: {fileID: 0}
---- !u!65 &2878438654239785325
-BoxCollider:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 8967378408164503598}
-  m_Material: {fileID: 0}
-  m_IsTrigger: 0
-  m_Enabled: 1
-  serializedVersion: 2
-  m_Size: {x: 1, y: 1, z: 1}
-  m_Center: {x: 0, y: 0, z: 0}
 --- !u!1001 &142655694238981809
 PrefabInstance:
   m_ObjectHideFlags: 0

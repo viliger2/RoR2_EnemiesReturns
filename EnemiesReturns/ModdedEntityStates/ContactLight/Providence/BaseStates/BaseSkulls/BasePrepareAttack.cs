@@ -27,7 +27,11 @@ namespace EnemiesReturns.ModdedEntityStates.ContactLight.Providence.BaseStates.B
         public override void FixedUpdate()
         {
             base.FixedUpdate();
-            if(fixedAge > effectSpawnDelay && !effectSpawned)
+            if (isAuthority)
+            {
+                characterDirection.forward = GetAimRay().direction.normalized;
+            }
+            if (fixedAge > effectSpawnDelay && !effectSpawned)
             {
                 if (portalEffectPrefab)
                 {

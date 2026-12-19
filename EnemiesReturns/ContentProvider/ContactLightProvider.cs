@@ -137,7 +137,8 @@ namespace EnemiesReturns
                     ModdedEntityStates.ContactLight.Providence.P2.Utility.FireClones.projectilePrefab = assets.First(prefab => prefab.name == "ProvidenceCloneUtilityPreProjectile");
                     ModdedEntityStates.ContactLight.Providence.P2.Utility.FireClones.predictedPositionEffect = assets.First(prefab => prefab.name == "ProviLandingEffect");
 
-                    var orbProjectilePrefab = assets.First(prefab => prefab.name == "ProviTwoSwingsProjectile");
+                    //var orbProjectilePrefab = assets.First(prefab => prefab.name == "ProviTwoSwingsProjectile");
+                    var orbProjectilePrefab = assets.First(prefab => prefab.name == "ProviEchoCloneProjectile");
                     var chargeEffectPrefab = assets.First(prefab => prefab.name == "ProviProjectileChargeUp");
                     ModdedEntityStates.ContactLight.Providence.P1.Primary.TwoSwingsIntoProjectile.FireProjectiles.staticProjecilePrefab = orbProjectilePrefab;
                     ModdedEntityStates.ContactLight.Providence.P1.Primary.TwoSwingsIntoProjectile.FireProjectiles.staticEffectPrefab = chargeEffectPrefab;
@@ -179,7 +180,6 @@ namespace EnemiesReturns
                     ModdedEntityStates.ContactLight.Providence.P1.DeathState.teleportEffect = teleportEffect;
                     ModdedEntityStates.ContactLight.Providence.P2.DeathState.teleportEffect = teleportEffect;
                     ModdedEntityStates.ContactLight.Providence.P3.Spawn.teleportEffect = teleportEffect;
-                    ModdedEntityStates.ContactLight.Providence.P3.Special.TeleportToCenter.teleportEffect = teleportEffect;
 
                     var brotherDeathEffect = Addressables.LoadAssetAsync<GameObject>(RoR2BepInExPack.GameAssetPathsBetter.RoR2_Base_Brother.BrotherDeathEffect_prefab).WaitForCompletion();
                     ModdedEntityStates.ContactLight.Providence.P1.DeathState.brotherDeathEffect = brotherDeathEffect;

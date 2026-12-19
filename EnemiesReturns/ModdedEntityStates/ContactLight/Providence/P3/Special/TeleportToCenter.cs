@@ -8,15 +8,9 @@ namespace EnemiesReturns.ModdedEntityStates.ContactLight.Providence.P3.Special
     [RegisterEntityState]
     public class TeleportToCenter : BaseState
     {
-        public static float baseDuration => 3.33f;
-
-        public static float modelHide = 2.5f;
+        public static float baseDuration => 3f;
 
         public static GameObject teleportEffect;
-
-        private Vector3 position;
-
-        private bool modelHidden;
 
         private Transform modelTransform;
 
@@ -24,33 +18,15 @@ namespace EnemiesReturns.ModdedEntityStates.ContactLight.Providence.P3.Special
         {
             base.OnEnter();
             PlayCrossfade("Gesture, Override", "BeamInitTeleport", 0.1f);
-            position = transform.position;
 
             modelTransform = GetModelTransform();
-
-            var sceneChildLocator = SceneInfo.instance.gameObject.GetComponent<ChildLocator>();
-            if (sceneChildLocator)
-            {
-                var arenaCenter = sceneChildLocator.FindChild("ArenaCenter");
-                if (arenaCenter)
-                {
-                    position = arenaCenter.position;
-                }
-            }
         }
 
         public override void FixedUpdate()
         {
             base.FixedUpdate();
-            if(fixedAge > modelHide && !modelHidden)
-            {
-                HideModel();
-                SpawnTeleportEffect();
-                modelHidden = true;
-            }
             if (fixedAge > baseDuration && isAuthority)
             {
-                base.characterMotor.Motor.SetPositionAndRotation(position, Quaternion.identity);
                 outer.SetNextState(new RotatingLaserBegin());
             }
         }
@@ -69,13 +45,11 @@ namespace EnemiesReturns.ModdedEntityStates.ContactLight.Providence.P3.Special
         {
             base.OnExit();
             PlayCrossfade("Gesture, Override", "BufferEmpty", 0.1f);
-            ShowModel();
-            SpawnTeleportEffect();
         }
 
         public override InterruptPriority GetMinimumInterruptPriority()
         {
-            return InterruptPriority.PrioritySkill;
+            return InterruptPriority.Death;
         }
 
         private void HideModel()

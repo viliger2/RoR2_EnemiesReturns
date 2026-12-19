@@ -64,6 +64,7 @@ namespace EnemiesReturns.ModdedEntityStates.ContactLight.Providence.BaseStates.B
             {
                 originPoint = gameObject.transform;
             }
+            StartAimMode(totalProjectiles * baseFireFrequency);
         }
 
         public abstract EntityState GetNextState(); 

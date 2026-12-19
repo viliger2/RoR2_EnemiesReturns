@@ -598,7 +598,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 3a6ec24b529baa44bac0c24b0b4a39f9, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  equipmentToDrop: {fileID: 11400000, guid: d79b80f362e64624ea8300389dfa4bfc, type: 2}
+  equipmentToDrop: {fileID: 0}
   checkForItem: 0
   itemToCheck: {fileID: 0}
   dropChatToken: 

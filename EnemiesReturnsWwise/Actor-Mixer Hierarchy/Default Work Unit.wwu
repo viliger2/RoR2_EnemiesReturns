@@ -7888,42 +7888,6 @@
 												<ActiveSource Name="ambiance" ID="{AF8C0DF9-5CDA-4C7D-9696-61E331933BFD}" Platform="Linked"/>
 											</ActiveSourceList>
 										</Sound>
-										<Sound Name="HitItSon" ID="{B173A58D-BBAD-4797-AA91-E29107295407}" ShortID="768164620">
-											<PropertyList>
-												<Property Name="3DSpatialization" Type="int16" Value="2"/>
-												<Property Name="IsLoopingEnabled" Type="bool" Value="True"/>
-												<Property Name="OverrideConversion" Type="bool" Value="True"/>
-												<Property Name="OverridePositioning" Type="bool" Value="True"/>
-												<Property Name="Volume" Type="Real64">
-													<ValueList>
-														<Value>-2</Value>
-													</ValueList>
-												</Property>
-											</PropertyList>
-											<ReferenceList>
-												<Reference Name="Attenuation">
-													<ObjectRef Name="CloseRangeSounds" ID="{E0A8CC93-CA01-4545-98F6-1396B4D0A49E}" WorkUnitID="{D367D371-69FC-4387-8AA2-7A19A8AC497D}"/>
-												</Reference>
-												<Reference Name="Conversion">
-													<ObjectRef Name="LowerQuality" ID="{229650A1-E56C-4441-8784-E2E9A952B056}" WorkUnitID="{9290F9ED-67E6-4289-A47C-51FDFEF8B2FC}"/>
-												</Reference>
-												<Reference Name="OutputBus">
-													<ObjectRef Name="Master Audio Bus" ID="{1514A4D8-1DA6-412A-A17E-75CA0C2149F3}" WorkUnitID="{7EE467A6-4360-46F5-84F1-AEA27BE1082F}"/>
-												</Reference>
-											</ReferenceList>
-											<ChildrenList>
-												<AudioFileSource Name="HitItSon" ID="{0C0F0E79-4ACC-45BC-B9B0-1968940124BE}">
-													<Language>SFX</Language>
-													<AudioFile>ContactLight\HitItSon.wav</AudioFile>
-													<MediaIDList>
-														<MediaID ID="562681022"/>
-													</MediaIDList>
-												</AudioFileSource>
-											</ChildrenList>
-											<ActiveSourceList>
-												<ActiveSource Name="HitItSon" ID="{0C0F0E79-4ACC-45BC-B9B0-1968940124BE}" Platform="Linked"/>
-											</ActiveSourceList>
-										</Sound>
 										<Sound Name="ButtonClick" ID="{4C798936-30AA-48A9-AE3F-B534555C9CF2}" ShortID="602962931">
 											<PropertyList>
 												<Property Name="Volume" Type="Real64">
@@ -8838,6 +8802,106 @@
 													</ChildrenList>
 													<ActiveSourceList>
 														<ActiveSource Name="wImpPortal2" ID="{BBEAAAF3-4F81-4CC9-A0AF-3EAC55B9DAA3}" Platform="Linked"/>
+													</ActiveSourceList>
+												</Sound>
+											</ChildrenList>
+										</Folder>
+										<Folder Name="Boombox" ID="{E75DB8D2-1238-4709-87E0-8AE9B1DA735F}" ShortID="776309718">
+											<ChildrenList>
+												<Sound Name="HitItSon" ID="{B173A58D-BBAD-4797-AA91-E29107295407}" ShortID="768164620">
+													<PropertyList>
+														<Property Name="3DSpatialization" Type="int16" Value="2"/>
+														<Property Name="IsLoopingEnabled" Type="bool" Value="True"/>
+														<Property Name="OverrideConversion" Type="bool" Value="True"/>
+														<Property Name="OverridePositioning" Type="bool" Value="True"/>
+														<Property Name="Volume" Type="Real64">
+															<ValueList>
+																<Value>-2</Value>
+															</ValueList>
+														</Property>
+													</PropertyList>
+													<ReferenceList>
+														<Reference Name="Attenuation">
+															<ObjectRef Name="CloseRangeSounds" ID="{E0A8CC93-CA01-4545-98F6-1396B4D0A49E}" WorkUnitID="{D367D371-69FC-4387-8AA2-7A19A8AC497D}"/>
+														</Reference>
+														<Reference Name="Conversion">
+															<ObjectRef Name="LowerQuality" ID="{229650A1-E56C-4441-8784-E2E9A952B056}" WorkUnitID="{9290F9ED-67E6-4289-A47C-51FDFEF8B2FC}"/>
+														</Reference>
+														<Reference Name="OutputBus">
+															<ObjectRef Name="Master Audio Bus" ID="{1514A4D8-1DA6-412A-A17E-75CA0C2149F3}" WorkUnitID="{7EE467A6-4360-46F5-84F1-AEA27BE1082F}"/>
+														</Reference>
+													</ReferenceList>
+													<ChildrenList>
+														<AudioFileSource Name="HitItSon" ID="{0C0F0E79-4ACC-45BC-B9B0-1968940124BE}">
+															<Language>SFX</Language>
+															<AudioFile>ContactLight\HitItSon.wav</AudioFile>
+															<MediaIDList>
+																<MediaID ID="562681022"/>
+															</MediaIDList>
+														</AudioFileSource>
+													</ChildrenList>
+													<ActiveSourceList>
+														<ActiveSource Name="HitItSon" ID="{0C0F0E79-4ACC-45BC-B9B0-1968940124BE}" Platform="Linked"/>
+													</ActiveSourceList>
+												</Sound>
+												<Sound Name="NiceWatchNerds" ID="{B87772A7-6CFB-4218-9FE1-74C21F54E28E}" ShortID="346812547">
+													<PropertyList>
+														<Property Name="OverrideConversion" Type="bool" Value="True"/>
+														<Property Name="Volume" Type="Real64">
+															<ValueList>
+																<Value>-3</Value>
+															</ValueList>
+														</Property>
+													</PropertyList>
+													<ReferenceList>
+														<Reference Name="Conversion">
+															<ObjectRef Name="LowerQuality" ID="{229650A1-E56C-4441-8784-E2E9A952B056}" WorkUnitID="{9290F9ED-67E6-4289-A47C-51FDFEF8B2FC}"/>
+														</Reference>
+														<Reference Name="OutputBus">
+															<ObjectRef Name="Master Audio Bus" ID="{1514A4D8-1DA6-412A-A17E-75CA0C2149F3}" WorkUnitID="{7EE467A6-4360-46F5-84F1-AEA27BE1082F}"/>
+														</Reference>
+													</ReferenceList>
+													<ChildrenList>
+														<AudioFileSource Name="nicewatchnerds" ID="{E0D9FF14-0BB6-448F-BDD2-9C49363261C4}">
+															<Language>SFX</Language>
+															<AudioFile>ContactLight\BoomBox\nicewatchnerds.wav</AudioFile>
+															<MediaIDList>
+																<MediaID ID="988744926"/>
+															</MediaIDList>
+														</AudioFileSource>
+													</ChildrenList>
+													<ActiveSourceList>
+														<ActiveSource Name="nicewatchnerds" ID="{E0D9FF14-0BB6-448F-BDD2-9C49363261C4}" Platform="Linked"/>
+													</ActiveSourceList>
+												</Sound>
+												<Sound Name="ASSASSASSASS" ID="{8068E163-0D53-4189-908F-4E64A1710167}" ShortID="956878742">
+													<PropertyList>
+														<Property Name="OverrideConversion" Type="bool" Value="True"/>
+														<Property Name="Volume" Type="Real64">
+															<ValueList>
+																<Value>-5</Value>
+															</ValueList>
+														</Property>
+													</PropertyList>
+													<ReferenceList>
+														<Reference Name="Conversion">
+															<ObjectRef Name="LowerQuality" ID="{229650A1-E56C-4441-8784-E2E9A952B056}" WorkUnitID="{9290F9ED-67E6-4289-A47C-51FDFEF8B2FC}"/>
+														</Reference>
+														<Reference Name="OutputBus">
+															<ObjectRef Name="Master Audio Bus" ID="{1514A4D8-1DA6-412A-A17E-75CA0C2149F3}" WorkUnitID="{7EE467A6-4360-46F5-84F1-AEA27BE1082F}"/>
+														</Reference>
+													</ReferenceList>
+													<ChildrenList>
+														<AudioFileSource Name="Precious Thing [3rphZ6C2hvQ]" ID="{2F3380FB-1220-4822-9FFB-CA4AB0F27751}">
+															<Language>SFX</Language>
+															<AudioFile>ContactLight\BoomBox\Precious Thing [3rphZ6C2hvQ].wav</AudioFile>
+															<MediaIDList>
+																<MediaID ID="841899938"/>
+															</MediaIDList>
+														</AudioFileSource>
+													</ChildrenList>
+													<ActiveSourceList>
+														<ActiveSource Name="Precious Thing [3rphZ6C2hvQ]" ID="{2F3380FB-1220-4822-9FFB-CA4AB0F27751}" Platform="Linked"/>
 													</ActiveSourceList>
 												</Sound>
 											</ChildrenList>

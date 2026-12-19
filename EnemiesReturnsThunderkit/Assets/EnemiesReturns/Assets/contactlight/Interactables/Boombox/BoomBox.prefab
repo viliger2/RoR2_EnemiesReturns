@@ -4974,12 +4974,12 @@ MonoBehaviour:
   m_Script: {fileID: -1699741063, guid: 951ce57ad999ac1f040a4dceb5f8b763, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
+  forcedAnimatorAtStart: {fileID: 0}
   _modelTransform: {fileID: 1096647707428385523}
   modelVisibility: {fileID: 0}
   modelBaseTransform: {fileID: 3156038109708022054}
-  modelScaleCompensation: 1
-  initialScale: {x: 0, y: 0, z: 0}
   autoUpdateModelTransform: 1
+  compensateForInitialScale: 1
   dontDetatchFromParent: 0
   noCorpse: 0
   dontReleaseModelOnDeath: 0
@@ -5002,7 +5002,9 @@ MonoBehaviour:
   m_Script: {fileID: 871971028, guid: 951ce57ad999ac1f040a4dceb5f8b763, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
+  useForPingHighlight: 0
   targetRenderer: {fileID: 7096982032898765763}
+  targetRendererList: []
   strength: 1
   highlightColor: 0
   CustomColor: {r: 1, g: 0, b: 1, a: 1}
@@ -5057,6 +5059,12 @@ MonoBehaviour:
   requiredExpansion: {fileID: 0}
   lastActivator: {fileID: 0}
   lockGameObject: {fileID: 0}
+  onSetAvailable:
+    m_PersistentCalls:
+      m_Calls: []
+  onSetUnavailable:
+    m_PersistentCalls:
+      m_Calls: []
   onPurchase:
     m_PersistentCalls:
       m_Calls:
@@ -5107,6 +5115,8 @@ MonoBehaviour:
   - {fileID: 11400000, guid: 669653bc874c8ad46a4ea1ef9fb422ed, type: 2}
   - {fileID: 11400000, guid: c5937726357db59469f918afe43e4f4f, type: 2}
   - {fileID: 11400000, guid: 56ea8a2326e74924195895c38c526971, type: 2}
+  - {fileID: 11400000, guid: 0b1e9461dc5a24d44b25939189fea93b, type: 2}
+  - {fileID: 11400000, guid: fd7aa6a27720a9d4b944ff59a5108c97, type: 2}
   reuseDelay: 2
 --- !u!1001 &626750468197881112
 PrefabInstance:

@@ -114,7 +114,7 @@ MonoBehaviour:
     m_PreInfinity: 2
     m_PostInfinity: 2
     m_RotationOrder: 4
-  maxDuration: 2.5
+  maxDuration: 1.35
   destroyOnEnd: 0
   useUnscaledTime: 0
 --- !u!1 &2563650555769759326
@@ -425,7 +425,7 @@ MonoBehaviour:
     m_PreInfinity: 2
     m_PostInfinity: 2
     m_RotationOrder: 4
-  time: 2
+  time: 1.35
   useFixedTime: 1
   resetOnEnable: 1
 --- !u!1 &3575127102275829166
@@ -684,7 +684,7 @@ MonoBehaviour:
     m_PreInfinity: 2
     m_PostInfinity: 2
     m_RotationOrder: 4
-  timeMax: 2.5
+  timeMax: 1.35
   loop: 0
   randomStart: 0
   enableNegativeLights: 0
@@ -963,7 +963,7 @@ MonoBehaviour:
     m_PreInfinity: 2
     m_PostInfinity: 2
     m_RotationOrder: 4
-  time: 2
+  time: 1.35
   useFixedTime: 1
   resetOnEnable: 1
 --- !u!1 &5524101498016377259
@@ -1396,7 +1396,7 @@ MonoBehaviour:
     m_PreInfinity: 2
     m_PostInfinity: 2
     m_RotationOrder: 4
-  time: 2
+  time: 1.35
   useFixedTime: 1
   resetOnEnable: 1
 --- !u!1 &7393623976501219654
@@ -1509,8 +1509,8 @@ LineRenderer:
   m_SortingLayer: 0
   m_SortingOrder: 0
   m_Positions:
-  - {x: -31.235397, y: 36.84574, z: -21.859865}
-  - {x: 1.1386127, y: 53.06199, z: 13.27074}
+  - {x: -17.59096, y: 29.102255, z: -19.083813}
+  - {x: 14.78305, y: 45.318504, z: 16.046793}
   m_Parameters:
     serializedVersion: 3
     widthMultiplier: 12
@@ -1705,7 +1705,7 @@ MonoBehaviour:
     m_PreInfinity: 2
     m_PostInfinity: 2
     m_RotationOrder: 4
-  time: 2
+  time: 1.35
   useFixedTime: 1
   resetOnEnable: 1
 --- !u!1 &8210461702912509716
@@ -1803,6 +1803,8 @@ MonoBehaviour:
   cannotBeDeleted: 1
   doNotPerformImpactOnCollision: 0
   authorityHandlesCollisionEvents: 0
+  filterOutOwnerColliders: 0
+  ignoreCollisionsWithAlliedTeam: 0
   flightSoundLoop: {fileID: 0}
   canImpactOnTrigger: 0
   allowPrediction: 0
@@ -1810,6 +1812,7 @@ MonoBehaviour:
   localCollisionHappened: 0
   procCoefficient: 1
   combo: 0
+  ghostDisplacementDecayDuration: 0.75
   CheckChildrenForCollidersAndIncludeDisabled: 0
   CanBeParried: 1
 --- !u!114 &1035523234521736334
@@ -1885,6 +1888,7 @@ MonoBehaviour:
   blastDamageCoefficient: 1
   blastProcCoefficient: 1
   blastAttackerFiltering: 0
+  blastAttackOriginPreference: 1
   bonusBlastForce: {x: 0, y: 0, z: 0}
   canRejectForce: 1
   projectileHealthComponent: {fileID: 0}
@@ -1930,7 +1934,7 @@ MonoBehaviour:
   maxDistance: 0
   impactOnWorld: 1
   timerAfterImpact: 0
-  lifetime: 2.5
+  lifetime: 1.35
   lifetimeAfterImpact: 0
   lifetimeRandomOffset: 0
   minimumPhysicsStepsToKeepAliveAfterImpact: 0
@@ -2060,8 +2064,8 @@ LineRenderer:
   m_SortingLayer: 0
   m_SortingOrder: 0
   m_Positions:
-  - {x: -31.979279, y: 39.89019, z: 16.266016}
-  - {x: 1.782114, y: 50.428345, z: -19.710615}
+  - {x: -18.33484, y: 32.146706, z: 19.042068}
+  - {x: 15.426551, y: 42.68486, z: -16.934563}
   m_Parameters:
     serializedVersion: 3
     widthMultiplier: 12
@@ -2256,7 +2260,7 @@ MonoBehaviour:
     m_PreInfinity: 2
     m_PostInfinity: 2
     m_RotationOrder: 4
-  time: 2
+  time: 1.35
   useFixedTime: 1
   resetOnEnable: 1
 --- !u!1 &8533501792143215852
