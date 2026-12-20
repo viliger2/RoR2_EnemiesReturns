@@ -8846,6 +8846,7 @@
 												</Sound>
 												<Sound Name="NiceWatchNerds" ID="{B87772A7-6CFB-4218-9FE1-74C21F54E28E}" ShortID="346812547">
 													<PropertyList>
+														<Property Name="IsLoopingEnabled" Type="bool" Value="True"/>
 														<Property Name="OverrideConversion" Type="bool" Value="True"/>
 														<Property Name="Volume" Type="Real64">
 															<ValueList>
@@ -8876,6 +8877,7 @@
 												</Sound>
 												<Sound Name="ASSASSASSASS" ID="{8068E163-0D53-4189-908F-4E64A1710167}" ShortID="956878742">
 													<PropertyList>
+														<Property Name="IsLoopingEnabled" Type="bool" Value="True"/>
 														<Property Name="OverrideConversion" Type="bool" Value="True"/>
 														<Property Name="Volume" Type="Real64">
 															<ValueList>

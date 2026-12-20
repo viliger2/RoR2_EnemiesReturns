@@ -52,16 +52,6 @@ PrefabInstance:
       propertyPath: m_Controller
       value: 
       objectReference: {fileID: 9100000, guid: 1b289ce2ae71dba4d832ace455b22920, type: 2}
-    - target: {fileID: 2859791027360040491, guid: e66ac5e457fba444d92bd84d0c1813b0, type: 3}
-      propertyPath: mainStateType._typeName
-      value: EntityStates.GenericCharacterMain, RoR2, Version=0.0.0.0, Culture=neutral,
-        PublicKeyToken=null
-      objectReference: {fileID: 0}
-    - target: {fileID: 2859791027360040491, guid: e66ac5e457fba444d92bd84d0c1813b0, type: 3}
-      propertyPath: initialStateType._typeName
-      value: EnemiesReturns.ModdedEntityStates.ContactLight.Providence.P3.Spawn,
-        EnemiesReturns, Version=0.0.0.0, Culture=neutral, PublicKeyToken=null
-      objectReference: {fileID: 0}
     - target: {fileID: 2963873619053843280, guid: e66ac5e457fba444d92bd84d0c1813b0, type: 3}
       propertyPath: baseMaxHealth
       value: 2000

@@ -22708,8 +22708,8 @@ MonoBehaviour:
     _typeName: EnemiesReturns.ModdedEntityStates.ContactLight.Providence.P1.Spawn,
       EnemiesReturns, Version=0.0.0.0, Culture=neutral, PublicKeyToken=null
   mainStateType:
-    _typeName: EntityStates.GenericCharacterMain, RoR2, Version=0.0.0.0, Culture=neutral,
-      PublicKeyToken=null
+    _typeName: EnemiesReturns.ModdedEntityStates.ContactLight.Providence.MainState,
+      EnemiesReturns, Version=0.0.0.0, Culture=neutral, PublicKeyToken=null
   debug: 0
 --- !u!114 &8228178633749228936
 MonoBehaviour:

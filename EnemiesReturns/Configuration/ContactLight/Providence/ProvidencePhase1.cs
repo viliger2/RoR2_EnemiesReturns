@@ -2,6 +2,7 @@
 using System;
 using System.Collections.Generic;
 using System.Text;
+using UnityEngine;
 
 namespace EnemiesReturns.Configuration.ContactLight.Providence
 {
@@ -84,6 +85,9 @@ namespace EnemiesReturns.Configuration.ContactLight.Providence
         public static ConfigEntry<int> P1SkullDirectTargetEachOrb;
         public static ConfigEntry<float> P1SkullsMinimalLifetime;
 
+        public static ConfigEntry<KeyCode> AuraFarmKey;
+        public static ConfigEntry<KeyCode> TauntKey;
+
         public void PopulateConfig(ConfigFile config)
         {
             BaseMaxHealth = config.Bind("Providence P1 Character Stats", "Base Max Health", 1200f, "Providence P1' base health.");
@@ -164,6 +168,9 @@ namespace EnemiesReturns.Configuration.ContactLight.Providence
             P1SkullsCooldown = config.Bind("Phase 1 Skulls", "Skulls Cooldown", 45f, "Skulls skill cooldown. Skulls are used on health thresholds, so cooldown is only a part of when it is used.");
             P1SkullDirectTargetEachOrb = config.Bind("Phase 1 Skulls", "Skulls Direct Target Each Orb", 3, "Every X skulls it will be spawned directly on the target instead around it.");
             P1SkullsMinimalLifetime = config.Bind("Phase 1 Skulls", "Skull Projectile Minimal Lifetime", 0.5f, "Minimal lifetime of the clone projectile. So if spawns very close to Providence it will move slower than projectile speed.");
+
+            AuraFarmKey = config.Bind("Providence Emotes", "Aura Farm Emote", KeyCode.Alpha1, "Key used to *sign* Aura Farm.");
+            TauntKey = config.Bind("Providence Emotes", "Dance Emote", KeyCode.Alpha2, "Key used to Taunt.");
         }
     }
 }

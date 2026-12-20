@@ -38,6 +38,11 @@ namespace EnemiesReturns.Behaviors.Judgement.MithrixWeaponDrop
 
         private void FixedUpdate()
         {
+            if (!equipmentToDrop)
+            {
+                return;
+            }
+
             if (!wasMonster || !master || !NetworkServer.active)
             {
                 return;
@@ -68,6 +73,11 @@ namespace EnemiesReturns.Behaviors.Judgement.MithrixWeaponDrop
         public void OnBodyDeath()
         {
             if (!NetworkServer.active)
+            {
+                return;
+            }
+
+            if (!equipmentToDrop)
             {
                 return;
             }

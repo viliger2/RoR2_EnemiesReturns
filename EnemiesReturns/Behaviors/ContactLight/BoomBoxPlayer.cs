@@ -50,11 +50,7 @@ namespace EnemiesReturns.Behaviors.ContactLight
                 return;
             }
 
-            var nextTrack = UnityEngine.Random.Range(0, musicTracks.Length);
-            while(nextTrack == currentTrackIndex && musicTracks.Length > 2)
-            {
-                nextTrack = UnityEngine.Random.Range(0, musicTracks.Length);
-            }
+            var nextTrack = (currentTrackIndex + 1) % musicTracks.Length;
             currentTrackIndex = nextTrack;
             SwitchTracks(currentTrackIndex);
 
