@@ -7,7 +7,7 @@ using System.Text;
 
 namespace EnemiesReturns.Achievements
 {
-    // TODO: remove 1 with full release
+    // TODO: UNCOMMENT ON FULL RELEASE AND RESTORE PROVI'S DROPS
     //[RegisterAchievement("EnemiesReturnsEscapedIntoThePast", "Interactables.ER_Wardrobe.0", null, 3u)]
     public class EscapedIntoThePastAchievement : BaseEndingAchievement
     {
