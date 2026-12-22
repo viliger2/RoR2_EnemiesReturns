@@ -97,10 +97,12 @@ namespace EnemiesReturns.ModdedEntityStates.ContactLight.Providence.BaseStates.B
 
                     var xOffset = GetRandomOffset();
                     var zOffset = GetRandomOffset();
-                    var yOffset = 0f;
+                    var yOffset = 3f; // magic number, so if the target is grounded skulls are fully above it and not half sumbmerged
+                    bool isGrounded = true;
 
-                    if (!targetBody.characterMotor.isGrounded)
+                    if (targetBody.characterMotor && !targetBody.characterMotor.isGrounded)
                     {
+                        isGrounded = false;
                         yOffset = GetRandomOffset();
                         var distanceToFloor = maxDistance;
                         var distanceToCeiling = maxDistance;
@@ -116,12 +118,15 @@ namespace EnemiesReturns.ModdedEntityStates.ContactLight.Providence.BaseStates.B
                     }
 
                     var position = targetBody.footPosition + xOffset * Vector3.right + yOffset * Vector3.up + zOffset * Vector3.forward;
-                    var distance = Vector3.Distance(originPoint.position, position);
-
                     if (directSpawn)
                     {
                         position = targetBody.footPosition;
+                        if (isGrounded)
+                        {
+                            position += Vector3.up * yOffset;
+                        }
                     }
+                    var distance = Vector3.Distance(originPoint.position, position);
 
                     var projectileLifetime = distance / projectileSpeed;
                     if(projectileLifetime < minimalProjectileLifetime)

@@ -17,6 +17,8 @@ namespace EnemiesReturns.ModdedEntityStates.ContactLight.Providence.BaseStates.B
 
         public abstract string playbackParamName { get; }
 
+        public static float maxPredictionDistance = 30f;
+
         private float duration;
 
         private RoR2.Projectile.Predictor predictor;
@@ -47,6 +49,12 @@ namespace EnemiesReturns.ModdedEntityStates.ContactLight.Providence.BaseStates.B
                 if (predictor.hasTargetTransform)
                 {
                     predictor.GetPredictedTargetPosition(predictionTime, out targetPosition);
+                    var target = predictor.GetTargetTransform();
+                    var currentDistance = Vector3.Distance(targetPosition, target.position);
+                    if (currentDistance > maxPredictionDistance)
+                    {
+                        targetPosition = Vector3.MoveTowards(targetPosition, target.position, currentDistance - maxPredictionDistance);
+                    }
                 }
                 var nextState = GetNextState();
                 if (nextState is BaseDisappear)

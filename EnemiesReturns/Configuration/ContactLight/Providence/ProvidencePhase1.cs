@@ -104,7 +104,7 @@ namespace EnemiesReturns.Configuration.ContactLight.Providence
             P1PrimaryProcCoefficient = config.Bind("Phase 1 Primary", "Primary Proc Coefficient", 1f, "Proc coefficient of swings.");
             P1PrimaryPushAwayForce = config.Bind("Phase 1 Primary", "Primary Push Away Force", 1500f, "Push away force of primary swings.");
             //P1PrimaryEarlyExit = config.Bind("Phase 1 Primary", "Early Exit Duration", 0.8f, "Early exit from swings into firing orbs if no target was hit with the swing. Value is coefficient of the main duration.");
-            P1PrimaryCooldown = config.Bind("Phase 1 Primary", "Primary Cooldown", 6f, "Primary skill cooldown.");
+            P1PrimaryCooldown = config.Bind("Phase 1 Primary", "Primary Cooldown", 5f, "Primary skill cooldown.");
 
             P1PrimarySwingOneDuration = config.Bind("Phase 1 Primary", "Swing One Duration", 0.75f, "Duration of the first swing of the primary.");
             P1PrimarySwingTwoDuration = config.Bind("Phase 1 Primary", "Swing Two Duration", 1.5f, "Duration of the second swing of the primary.");
@@ -128,7 +128,7 @@ namespace EnemiesReturns.Configuration.ContactLight.Providence
             P1SecondaryProcCoefficient = config.Bind("Phase 1 Secondary", "Secondary Proc Coefficient", 1f, "Proc coefficient of secondary dash.");
             P1SecondaryPushAwayForce = config.Bind("Phase 1 Secondary", "Secondary Push Away Force", 1000f, "Push away force of secondary dash.");
             P1SecondaryForwardSpeedCoef = config.Bind("Phase 1 Secondary", "Secondary Forward Speed Coefficient", 1.5f, "Forward speed coefficient of secondary dash. Scales off base speed.");
-            P1SecondaryCooldown = config.Bind("Phase 1 Seconadry", "Seconadry Cooldown", 10f, "Seconadry skill cooldown.");
+            P1SecondaryCooldown = config.Bind("Phase 1 Seconadry", "Seconadry Cooldown", 8f, "Seconadry skill cooldown.");
 
             P1UtilityPredictionTimer = config.Bind("Phase 1 Utility", "Utility Prediction Timer", 0.75f, "Utility prediction timer, how far into the future prediction position for the target is.");
             P1UtilityDisappearDuration = config.Bind("Phase 1 Utility", "Utility Invisibility Duration", 1f, "Utility invisibility duration, for how long Providence remain hidden before the attack.");
@@ -141,7 +141,7 @@ namespace EnemiesReturns.Configuration.ContactLight.Providence
             P1UtilityOrbJumps = config.Bind<byte>("Phase 1 Utility", "Utility Orb Jumps", 1, "How many times orbs jump when hitting the ground.");
             P1UtilityOrbSpeed = config.Bind("Phase 1 Utility", "Utility Orb Speed", 20f, "Utility's orb speed.");
             P1UtilityOrbInitialAngle = config.Bind("Phase 1 Utility", "Utility Orb Initial Angle", 45f, "Angle of the initial projectile fired from Providence. Doesn't affect the angle of the projectiles fired after bounce.");
-            P1UtilityCooldown = config.Bind("Phase 1 Utility", "Utility Cooldown", 12f, "Utility skill cooldown.");
+            P1UtilityCooldown = config.Bind("Phase 1 Utility", "Utility Cooldown", 10f, "Utility skill cooldown.");
 
             UtilityOrbBlastRadius = config.Bind("All Phases Utility", "Orb Blast Radius", 6f, "Orb explosion radius. Used for all phases.");
             UtilityOrbOverlapAttackDamage = config.Bind("All Phases Utility", "Orb Overlap Attack Damage", 0.25f, "Orb overlap attack damage, scales of projectile damage. Used for all phases.");

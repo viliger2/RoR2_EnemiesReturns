@@ -252,7 +252,7 @@ MonoBehaviour:
   maxUserTimeSinceDamaged: Infinity
   minTargetHealthFraction: -Infinity
   maxTargetHealthFraction: Infinity
-  minDistance: 25
+  minDistance: 15
   maxDistance: 80
   selectionRequiresTargetLoS: 1
   selectionRequiresOnGround: 1
@@ -372,7 +372,7 @@ MonoBehaviour:
   maxUserTimeSinceDamaged: Infinity
   minTargetHealthFraction: -Infinity
   maxTargetHealthFraction: Infinity
-  minDistance: 30
+  minDistance: 20
   maxDistance: Infinity
   selectionRequiresTargetLoS: 1
   selectionRequiresOnGround: 0
@@ -433,7 +433,7 @@ MonoBehaviour:
   minTargetHealthFraction: -Infinity
   maxTargetHealthFraction: Infinity
   minDistance: 0
-  maxDistance: 28
+  maxDistance: 35
   selectionRequiresTargetLoS: 1
   selectionRequiresOnGround: 0
   selectionRequiresTargetNonFlier: 0

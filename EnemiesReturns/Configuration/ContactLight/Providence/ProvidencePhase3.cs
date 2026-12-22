@@ -116,7 +116,7 @@ namespace EnemiesReturns.Configuration.ContactLight.Providence
             //P3PrimaryDuration = config.Bind("Phase 3 Primary", "Primary Duration", 1.7f, "Duration of the state, in seconds.");
             P3PrimaryProcCoefficient = config.Bind("Phase 3 Primary", "Primary Proc Coefficient", 1f, "Proc coefficient of swings.");
             P3PrimaryPushAwayForce = config.Bind("Phase 3 Primary", "Primary Push Away Force", 1500f, "Push away force of primary swings.");
-            P3PrimaryCooldown = config.Bind("Phase 3 Primary", "Primary Cooldown", 6f, "Primary skill cooldown.");
+            P3PrimaryCooldown = config.Bind("Phase 3 Primary", "Primary Cooldown", 5f, "Primary skill cooldown.");
 
             P3PrimarySwingOneDuration = config.Bind("Phase 3 Primary", "Swing One Duration", 0.75f, "Duration of the first swing of the primary.");
             P3PrimarySwingTwoDuration = config.Bind("Phase 3 Primary", "Swing Two Duration", 0.83f, "Duration of the second swing of the primary.");
@@ -153,7 +153,7 @@ namespace EnemiesReturns.Configuration.ContactLight.Providence
             P3UtilityOrbJumps = config.Bind<byte>("Phase 3 Utility", "Utility Orb Jumps", 2, "How many times orbs jump when hitting the ground.");
             P3UtilityOrbSpeed = config.Bind("Phase 3 Utility", "Utility Orb Speed", 20f, "Utility's orb speed.");
             P3UtilityOrbInitialAngle = config.Bind("Phase 3 Utility", "Utility Orb Initial Angle", 45f, "Angle of the initial projectile fired from Providence. Doesn't affect the angle of the projectiles fired after bounce.");
-            P3UtilityCooldown = config.Bind("Phase 3 Utility", "Utility Cooldown", 17.5f, "Utility skill cooldown.");
+            P3UtilityCooldown = config.Bind("Phase 3 Utility", "Utility Cooldown", 13f, "Utility skill cooldown.");
 
             P3UtilityCloneDamage = config.Bind("Phase 3 Utility Shadow Clones", "Utility Clones Damage", 3f, "Utility clones projectile damage.");
             P3UtilityCloneMinCount = config.Bind("Phase 3 Utility Shadow Clones", "Utility Min Clones Count", 5, "Minimal number of spawned shadow clones. Scales of current HP.");

@@ -109,7 +109,7 @@ namespace EnemiesReturns.Configuration.ContactLight.Providence
             P2PrimaryProcCoefficient = config.Bind("Phase 2 Primary", "Primary Proc Coefficient", 1f, "Proc coefficient of swings.");
             P2PrimaryPushAwayForce = config.Bind("Phase 2 Primary", "Primary Push Away Force", 1500f, "Push away force of primary swings.");
             //P2PrimaryEarlyExit = config.Bind("Phase 2 Primary", "Early Exit Duration", 0.83333f, "Early exit from swings into firing orbs if no target was hit with the swing. Value is coefficient of the main duration.");
-            P2PrimaryCooldown = config.Bind("Phase 2 Primary", "Primary Cooldown", 6f, "Primary skill cooldown.");
+            P2PrimaryCooldown = config.Bind("Phase 2 Primary", "Primary Cooldown", 5f, "Primary skill cooldown.");
 
             P2PrimarySwingOneDuration = config.Bind("Phase 2 Primary", "Swing One Duration", 0.75f, "Duration of the first swing of the primary.");
             P2PrimarySwingTwoDuration = config.Bind("Phase 2 Primary", "Swing Two Duration", 1.5f, "Duration of the second swing of the primary.");
@@ -131,7 +131,7 @@ namespace EnemiesReturns.Configuration.ContactLight.Providence
             P2OrbsDelayBetween = config.Bind("Phase 2 Primary Orbs", "Orbs Delay Between Spawn", 0.15f, "Delay between projectiles being fired.");
 
             P2SecondaryStats = config.Bind("Phase 2 Secondary", "Phase 2 Stats", 0f, "Dash shares the same values between phases (except for skill cooldown), so edit values in P1 config.");
-            P2SecondaryCooldown = config.Bind("Phase 2 Secondary", "Secondary Cooldown", 10f, "Secondary skill cooldown.");
+            P2SecondaryCooldown = config.Bind("Phase 2 Secondary", "Secondary Cooldown", 8f, "Secondary skill cooldown.");
 
             P2SecondaryCloneDamage = config.Bind("Phase 2 Secondary Shadow Clones", "Secondary Clone Projecile Damage", 1.5f, "Damage of shadow clone fired from secondary.");
             P2SecondaryCloneMinSpawns = config.Bind("Phase 2 Secondary Shadow Clones", "Min Number of Clones", 1, "Minimal number of clones spawned from secondary. Scales of current HP.");
@@ -150,7 +150,7 @@ namespace EnemiesReturns.Configuration.ContactLight.Providence
             P2UtilityOrbJumps = config.Bind<byte>("Phase 2 Utility", "Utility Orb Jumps", 2, "How many times orbs jump when hitting the ground.");
             P2UtilityOrbSpeed = config.Bind("Phase 2 Utility", "Utility Orb Speed", 20f, "Utility's orb speed.");
             P2UtilityOrbInitialAngle = config.Bind("Phase 2 Utility", "Utility Orb Initial Angle", 45f, "Angle of the initial projectile fired from Providence. Doesn't affect the angle of the projectiles fired after bounce.");
-            P2UtilityCooldown = config.Bind("Phase 2 Utility", "Utility Cooldown", 12f, "Utility skill cooldown.");
+            P2UtilityCooldown = config.Bind("Phase 2 Utility", "Utility Cooldown", 10f, "Utility skill cooldown.");
 
             P2UtilityCloneDamage = config.Bind("Phase 2 Utility Shadow Clones", "Utility Clones Damage", 3f, "Utility clones projectile damage.");
             P2UtilityCloneMinCount = config.Bind("Phase 2 Utility Shadow Clones", "Utility Min Clones Count", 5, "Minimal number of spawned shadow clones. Scales of current HP.");

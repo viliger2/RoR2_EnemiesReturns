@@ -229,6 +229,10 @@ namespace EnemiesReturns.ModdedEntityStates.ContactLight.Providence.P3.NewPrimar
             if (target.gameObject.TryGetComponent<CharacterBody>(out var body))
             {
                 center = body.corePosition;
+                if (body.characterMotor && body.characterMotor.isGrounded)
+                {
+                    center += Vector3.up * 3f; // magic number, so if the target is grounded skulls are fully above it and not half sumbmerged
+                }
             }
 
             var pattern = patterns[UnityEngine.Random.Range(0, patterns.Length)];
